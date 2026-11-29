@@ -7,6 +7,7 @@ import Flashcards from "./pages/Flashcards.jsx";
 import Quiz from "./pages/Quiz.jsx";
 import Recognize from "./pages/Recognize.jsx";
 import NatyaShastra from "./pages/NatyaShastra.jsx";
+import Abhinaya from "./pages/Abhinaya.jsx";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="/archive/:slug" element={<MudraDetail />} />
+          <Route path="/abhinaya" element={<Abhinaya />} />
           <Route path="/flashcards" element={<Flashcards />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/recognize" element={<Recognize />} />

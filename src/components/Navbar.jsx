@@ -5,7 +5,13 @@ import "./Navbar.css";
 
 const LINKS = [
   { to: "/", label: "Home" },
-  { to: "/archive", label: "Archive" },
+  {
+    label: "Archive",
+    children: [
+      { to: "/archive", label: "Hastas" },
+      { to: "/abhinaya", label: "Abhinaya" },
+    ],
+  },
   {
     label: "Study",
     children: [
@@ -23,7 +29,9 @@ function StudyDropdown({ item }) {
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
   const location = useLocation();
-  const isActive = item.children.some((c) => location.pathname === c.to);
+  const isActive = item.children.some(
+    (c) => location.pathname === c.to || location.pathname.startsWith(c.to + "/")
+  );
 
   useEffect(() => {
     if (!open) return;

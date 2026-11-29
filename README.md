@@ -7,9 +7,12 @@ Live at **https://nivupai.github.io/mudra/**
 
 ## Features
 
-- **Archive** — all 50 hastas, split into Single-Hand (Asamyukta) and
-  Double-Hand (Samyukta) sections, each with reference photos and a short
-  description.
+- **Archive** — all 52 Abhinaya Darpana hastas, split into Single-Hand
+  (Asamyuta) and Double-Hand (Samyuta) sections, each with its meaning, how to
+  hold it, and what it depicts (viniyoga). Searchable by name, meaning or use.
+- **Abhinaya** — head, eye and neck movements, facial expression, body and
+  footwork, charis/mandalas/karanas, and rasa and bhava, from the Abhinaya
+  Darpana and the Nāṭyaśāstra.
 - **Flashcards** — Quizlet-style flip cards with shuffle and "know it" /
   "still learning" sorting.
 - **Quiz** — mixed-direction multiple choice (name → photo and photo → name).
@@ -53,3 +56,15 @@ template's peer dependencies.
 Pushes to `main` build and deploy automatically via the GitHub Actions
 workflow in `.github/workflows/deploy.yml`, publishing to GitHub Pages at
 `/mudra/`.
+
+## Adding your own reference photos
+
+See `docs/PHOTO_SHOT_LIST.md` for the shooting setup and checklist, then:
+
+```bash
+python3 scripts/process_mudra_photos.py path/to/my-photos   # one folder per hasta slug
+```
+
+Hasta text (formation, meaning, uses) lives in `src/data/mudraInfo.js`; head,
+eye, neck, face, body, movement and rasa/bhava content lives in
+`src/data/abhinaya.js`.
