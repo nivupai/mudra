@@ -1,55 +1,312 @@
-// Descriptive metadata for Bharatanatyam hastas (mudras).
-// Category follows the traditional Asamyukta (single-hand) / Samyukta (double-hand)
-// classification used in the Abhinaya Darpana.
+// Reference data for Bharatanatyam hastas (mudras).
+//
+// Names, order, formations and uses follow the Abhinaya Darpana as commonly
+// taught in Bharatanatyam classes. Lineages differ on some details (Chatura,
+// Tamrachuda, Shankha, Khatva and the Katakamukha variants especially), so
+// treat this as a starting point for your teacher's version, not the last word.
+//
+// Fields:
+//   name       display name (alternate spellings in parentheses)
+//   category   "single" (Asamyuta) | "double" (Samyuta)
+//   meaning    literal meaning of the name
+//   formation  how to hold the hand(s)
+//   uses       viniyoga: what the hasta depicts
+//   ns         note on how the Natyashastra (Ghosh tr., ch. IX) treats it, if useful
+//
+// `description` is derived in mudras.js for older pages that expect one line.
+
 export const MUDRA_INFO = {
-  alapadmam: { name: "Alapadmam", category: "single", description: "A fully blown lotus — all fingers spread wide. Used to depict flowers, beauty, the moon, or a mirror." },
-  anjali: { name: "Anjali", category: "double", description: "Palms pressed together in salutation. Used for greeting, prayer, and worship." },
-  aralam: { name: "Aralam", category: "single", description: "Fingers curved as if holding something delicate. Represents drinking poison, wind, or receiving something sacred." },
-  ardhachandran: { name: "Ardhachandra (Ardhachandran)", category: "single", description: "The half-moon — thumb and fingers spread like a crescent. Used for the moon, offering, or holding small objects." },
-  ardhapathaka: { name: "Ardhapataka (Ardhapathaka)", category: "single", description: "Half-flag — the ring and little finger bent down from Pataka. Depicts a banner, a knife, or two-sided ideas." },
-  berunda: { name: "Bherunda (Berunda)", category: "double", description: "Two Hamsapaksha hastas joined back-to-back. Used to depict pairs of birds or interlocked action." },
-  bramaram: { name: "Bhramara (Bramaram)", category: "single", description: "Represents a bee or a bird in flight, formed with the middle and ring fingers crossing the thumb." },
-  chakra: { name: "Chakra", category: "double", description: "Two hastas interlocked to form a wheel or disc — used for the Sudarshana Chakra and other circular motifs." },
-  chandrakala: { name: "Chandrakala", category: "single", description: "A crescent formed by the thumb and index finger. Depicts the crescent moon on Shiva's head." },
-  chaturam: { name: "Chatura (Chaturam)", category: "single", description: "A 'clever' or squared hand shape. Used for musk, gold, scent, or cleverness." },
-  garuda: { name: "Garuda", category: "double", description: "Hands linked at the thumbs like wings. Represents the eagle Garuda, Vishnu's mount." },
-  hamsapaksha: { name: "Hamsapaksha", category: "single", description: "A swan's wing — close to Hamsasya but with the fingers held together and extended. Used for soft, delicate gestures." },
-  hamsasyam: { name: "Hamsasya (Hamsasyam)", category: "single", description: "A swan's beak formed by the thumb and index finger. Used for threading a needle, delicate holding, or tying a sacred thread." },
-  kangulam: { name: "Kangula (Kangulam)", category: "single", description: "A small, curled gesture used to show a bell, a small bud, or a tiny object." },
-  kapith: { name: "Kapittha (Kapith)", category: "single", description: "Shaped like the wood-apple fruit (kapittha). Used for holding cymbals, picking flowers, or Lakshmi worship." },
-  kapotham: { name: "Kapota (Kapotham)", category: "double", description: "Hands joined like a dove. Used in sincere address, agreement, or affection." },
-  karkatta: { name: "Karkata (Karkatta)", category: "double", description: "Fingers interlocked like a crab's claws. Depicts a crab, stretching, or interlocked strength." },
-  kartariswastika: { name: "Kartari-svastika (Kartariswastika)", category: "double", description: "Crossed scissor hands. Used for crossed legs, trees, or an unwilling attitude." },
-  "katakamukha-1": { name: "Katakamukha (variant 1)", category: "single", description: "A circular opening formed by thumb, index and middle finger. Used for holding flowers, a mirror, or drawing a bow." },
-  "katakamukha-2": { name: "Katakamukha (variant 2)", category: "single", description: "A second recorded hand shape for Katakamukha from this dataset's volunteers, with the same basic ring opening." },
-  "katakamukha-3": { name: "Katakamukha (variant 3)", category: "single", description: "A third recorded hand shape for Katakamukha from this dataset's volunteers, with the same basic ring opening." },
-  katakavardhana: { name: "Katakavardhana", category: "double", description: "Both hands in Katakamukha, crossed at the wrists. Used to depict shooting an arrow or playing a drum." },
-  katrimukha: { name: "Kartarimukha (Katrimukha)", category: "single", description: "Scissor-face — index and middle fingers spread apart. Used for separation, opposition, eyes, or a lamp." },
-  khatva: { name: "Khatva", category: "double", description: "Hands joined to form the shape of a cot or bench. Used to depict a khatva (cot) or seat." },
-  kilaka: { name: "Kilaka", category: "double", description: "Hands locked together like a bolt or peg. Used for binding, locking, or fastening something firmly." },
-  kurma: { name: "Kurma", category: "double", description: "Hands shaped like a tortoise's shell. Represents the Kurma (tortoise) avatar of Vishnu." },
-  matsya: { name: "Matsya", category: "double", description: "Palms placed together, fingers flat, resembling a fish. Represents the Matsya (fish) avatar of Vishnu." },
-  mayura: { name: "Mayura", category: "single", description: "A peacock's beak — the ring finger touches the thumb while others spread. Depicts a peacock, applying a tilak, or vermillion." },
-  mrigasirsha: { name: "Mrigashirsha (Mrigasirsha)", category: "single", description: "A deer's head shape. Used for a deer, cheeks, calling someone, or applying cosmetics." },
-  mukulam: { name: "Mukula", category: "single", description: "An unopened flower bud — fingertips brought together. Used for eating, a bud, a kiss, or worship with flowers." },
-  mushti: { name: "Mushti", category: "single", description: "A clenched fist. Represents firmness, grip, holding a weapon, or steadiness." },
-  nagabandha: { name: "Nagabandha", category: "double", description: "Hands interlaced like coiled serpents. Represents the serpent (naga) and binding or coiling motion." },
-  padmakosha: { name: "Padmakosha", category: "single", description: "A lotus bud with fingers curved like petals. Used for fruit, a ball, or an unopened flower." },
-  pasha: { name: "Pasha", category: "double", description: "Hands linked to depict a noose or rope, associated with the weapon of Yama or Varuna." },
-  pathaka: { name: "Pataka (Pathaka)", category: "single", description: "A flag — all fingers extended and held together. One of the most used hastas, for a flag, forest, cloud, forbidding, or blessing." },
-  pushpaputa: { name: "Pushpaputa", category: "double", description: "Hands cupped together like a flower basket. Used to offer flowers or sprinkle petals/water." },
-  sakata: { name: "Shakata (Sakata)", category: "double", description: "Hands held to resemble a cart. Used to depict a cart or chariot, or calling from afar." },
-  samputa: { name: "Samputa", category: "double", description: "Hands cupped together, enclosing a space, like a box. Used to depict concealment, a box, or something hidden." },
-  sarpasirsha: { name: "Sarpashirsha (Sarpasirsha)", category: "single", description: "A serpent's head — fingers held together and slightly bent. Used for a snake, applying sandalwood paste, or touching the body." },
-  shanka: { name: "Shankha (Shanka)", category: "double", description: "Hands joined to depict a conch shell, one of Vishnu's attributes, used in auspicious and devotional contexts." },
-  shivalinga: { name: "Shivalinga", category: "double", description: "One hand (Mukula) rests atop the other (Dhola/fist), depicting the Shiva Linga for worship scenes." },
-  shukatundam: { name: "Shukatunda (Shukatundam)", category: "single", description: "A parrot's beak — the ring finger bends while others extend. Used for shooting an arrow, a parrot, or piercing." },
-  sikharam: { name: "Shikhara (Sikharam)", category: "single", description: "A raised thumb from a fist — like a spire or peak. Used for a bow, a pillar, asking a question, or 'no'." },
-  simhamukham: { name: "Simhamukha (Simhamukham)", category: "single", description: "A lion's face — the middle and ring fingers curl in while thumb, index and little finger extend. Used for a lion, incense, or medicine." },
-  suchi: { name: "Suchi", category: "single", description: "A pointing needle — the index finger extended from a fist. Used for pointing, the numeral one, or a needle." },
-  swastikam: { name: "Svastika (Swastikam)", category: "double", description: "Wrists crossed to form the Svastika symbol. Used to depict crossed objects, a pair, or exchange." },
-  tamarachudam: { name: "Tamrachuda (Tamarachudam)", category: "single", description: "A rooster's crest/comb shape. Used to depict a cock, bird crest, or a crown." },
-  tripathaka: { name: "Tripataka (Tripathaka)", category: "single", description: "'Three parts of a flag' — the ring finger bent from Pataka. Used for a crown, a tree, arrows, or lighting a lamp." },
-  trishulam: { name: "Trishula (Trishulam)", category: "single", description: "A trident — the middle finger bends while index and little finger extend, resembling Shiva's weapon." },
-  varaha: { name: "Varaha", category: "double", description: "Hands crossed and interlocked, representing the Varaha (boar) avatar of Vishnu." },
+  // ── Asamyuta (single-hand) ────────────────────────────────────────────
+  pathaka: {
+    name: "Pataka (Pathaka)", category: "single", meaning: "Flag",
+    formation: "All four fingers extended and held together; the thumb bent against the base of the index finger.",
+    uses: ["Beginning a dance", "Clouds", "Forest", "Forbidding", "Night", "River", "Wind", "Cutting", "Taking an oath", "Blessing"],
+  },
+  tripathaka: {
+    name: "Tripataka (Tripathaka)", category: "single", meaning: "Three parts of a flag",
+    formation: "Pataka with the ring finger bent down.",
+    uses: ["Crown", "Tree", "Thunderbolt (Indra)", "Lamp flame", "Arrow", "Turning around"],
+  },
+  ardhapathaka: {
+    name: "Ardhapataka (Ardhapathaka)", category: "single", meaning: "Half flag",
+    formation: "Tripataka with the little finger also bent, so the ring and little fingers are down.",
+    uses: ["Tender leaves", "Knife", "Flag", "Temple tower", "Horns", "Riverbank", "The number two"],
+    ns: "Not in the Natyashastra's 24.",
+  },
+  katrimukha: {
+    name: "Kartarimukha (Katrimukha)", category: "single", meaning: "Scissors' face",
+    formation: "Ardhapataka with the index and middle fingers spread apart like scissor blades.",
+    uses: ["Separation of lovers", "Opposition", "Lightning", "Corner of the eye", "A falling creeper", "Quarrel"],
+  },
+  mayura: {
+    name: "Mayura", category: "single", meaning: "Peacock",
+    formation: "Tip of the ring finger touches the tip of the thumb; the other fingers are extended.",
+    uses: ["Peacock's neck", "Creeper", "Bird", "Applying tilaka", "Flicking back hair", "Vomiting"],
+    ns: "Not in the Natyashastra's 24.",
+  },
+  ardhachandran: {
+    name: "Ardhachandra (Ardhachandran)", category: "single", meaning: "Half moon",
+    formation: "Pataka with the thumb stretched away from the fingers, making a crescent.",
+    uses: ["Crescent moon", "Seizing by the throat", "Spear", "Waist", "Meditation", "Prayer"],
+  },
+  aralam: {
+    name: "Arala (Aralam)", category: "single", meaning: "Bent",
+    formation: "Pataka with the index finger curved forward.",
+    uses: ["Drinking poison or nectar", "Violent wind"],
+  },
+  shukatundam: {
+    name: "Shukatunda (Shukatundam)", category: "single", meaning: "Parrot's beak",
+    formation: "Arala with the ring finger also bent.",
+    uses: ["Shooting an arrow", "Throwing a spear", "Recalling the past", "Fierce mood"],
+  },
+  mushti: {
+    name: "Mushti", category: "single", meaning: "Fist",
+    formation: "Fingers folded into the palm with the thumb pressed over them.",
+    uses: ["Steadiness", "Grasping hair", "Holding objects", "Wrestling"],
+  },
+  sikharam: {
+    name: "Shikhara (Sikharam)", category: "single", meaning: "Peak",
+    formation: "Mushti with the thumb raised straight up.",
+    uses: ["Manmatha (god of love)", "Bow", "Pillar", "Silence", "Husband", "Asking a question", "Saying 'no'"],
+  },
+  kapith: {
+    name: "Kapittha (Kapith)", category: "single", meaning: "Wood-apple",
+    formation: "Shikhara with the index finger curled over the tip of the thumb.",
+    uses: ["Lakshmi", "Saraswati", "Holding cymbals", "Milking cows", "Applying collyrium", "Holding flowers"],
+  },
+  "katakamukha-1": {
+    name: "Katakamukha (variant 1)", category: "single", meaning: "Opening in a bracelet",
+    formation: "Tips of the thumb, index and middle fingers meet; ring and little fingers are raised. The three variants in this archive differ in which fingertips meet.",
+    uses: ["Picking flowers", "Holding a garland", "Drawing a bow", "Offering betel leaf", "Speaking", "Looking"],
+  },
+  "katakamukha-2": {
+    name: "Katakamukha (variant 2)", category: "single", meaning: "Opening in a bracelet",
+    formation: "A variant of Katakamukha: the thumb meets the index and middle fingers in a ring, ring and little fingers raised.",
+    uses: ["Picking flowers", "Holding a garland", "Drawing a bow", "Offering betel leaf", "Speaking", "Looking"],
+  },
+  "katakamukha-3": {
+    name: "Katakamukha (variant 3)", category: "single", meaning: "Opening in a bracelet",
+    formation: "A variant of Katakamukha with the index finger curled over the thumb and the middle finger touching it.",
+    uses: ["Picking flowers", "Holding a garland", "Drawing a bow", "Offering betel leaf", "Speaking", "Looking"],
+  },
+  suchi: {
+    name: "Suchi", category: "single", meaning: "Needle",
+    formation: "Mushti with the index finger raised and pointing.",
+    uses: ["The number one", "The Supreme Being", "The sun", "The world", "'This'", "'Who?'", "Threatening"],
+  },
+  chandrakala: {
+    name: "Chandrakala", category: "single", meaning: "Digit of the moon",
+    formation: "Suchi with the thumb also extended, forming a crescent between thumb and index.",
+    uses: ["Crescent moon", "Face", "Shiva's crown", "The river Ganga"],
+    ns: "The Natyashastra mentions it only as a Tripataka variant for the crescent moon.",
+  },
+  padmakosha: {
+    name: "Padmakosha", category: "single", meaning: "Lotus bud",
+    formation: "Fingers and thumb spread apart and curved like a cup, tips not touching.",
+    uses: ["Bilva and wood-apple fruits", "A ball", "A pot", "A flower bud", "Eating", "A round object"],
+  },
+  sarpasirsha: {
+    name: "Sarpashirsha (Sarpasirsha)", category: "single", meaning: "Snake's head",
+    formation: "Pataka with the fingertips bent slightly forward and the palm hollowed.",
+    uses: ["Snake", "Applying sandalwood paste", "Slowness", "Sprinkling water", "Elephant's ears", "Patting a wrestler's arm"],
+  },
+  mrigasirsha: {
+    name: "Mrigashirsha (Mrigasirsha)", category: "single", meaning: "Deer's head",
+    formation: "Sarpashirsha with the thumb and little finger raised.",
+    uses: ["Women", "Cheek", "Deer", "Fear", "Calling a beloved", "Drawing a rangoli"],
+  },
+  simhamukham: {
+    name: "Simhamukha (Simhamukham)", category: "single", meaning: "Lion's face",
+    formation: "Tips of the middle and ring fingers touch the thumb; the index and little fingers stay extended.",
+    uses: ["Lion", "Elephant", "Coral", "Pearl", "Fragrance", "Fire ritual (homa)"],
+    ns: "Not in the Natyashastra's 24.",
+  },
+  kangulam: {
+    name: "Kangula (Kangulam)", category: "single", meaning: "Tail",
+    formation: "Padmakosha with the ring finger bent into the palm.",
+    uses: ["Lime fruit", "Areca nut", "Small bells", "Coconut", "Chakora bird"],
+  },
+  alapadmam: {
+    name: "Alapadma (Alapadmam)", category: "single", meaning: "Full-blown lotus",
+    formation: "All fingers spread wide and fanned out one after another from the little finger, like an open lotus.",
+    uses: ["Full-blown lotus", "Fruits", "Praising", "Beauty", "Full moon", "Mirror", "Hair knot"],
+  },
+  chaturam: {
+    name: "Chatura (Chaturam)", category: "single", meaning: "Clever",
+    formation: "Index, middle and ring fingers held together and extended, little finger stretched apart, thumb touching the base of the ring finger.",
+    uses: ["Musk", "A small quantity", "Gold", "Sorrow", "Eyes", "Sweetness", "Slow walking"],
+  },
+  bramaram: {
+    name: "Bhramara (Bramaram)", category: "single", meaning: "Bee",
+    formation: "Tips of the middle finger and thumb join, the index finger curls in, ring and little fingers are extended.",
+    uses: ["Bee", "Parrot", "Cuckoo", "Yoga", "Plucking a flower"],
+  },
+  hamsasyam: {
+    name: "Hamsasya (Hamsasyam)", category: "single", meaning: "Swan's beak",
+    formation: "Tips of the index finger and thumb join; the other three fingers are extended and apart.",
+    uses: ["Tying the marriage thread", "Certainty", "Jasmine", "Painting a picture", "Holding a garland"],
+  },
+  hamsapaksha: {
+    name: "Hamsapaksha", category: "single", meaning: "Swan's wing",
+    formation: "Sarpashirsha with the little finger extended away from the others.",
+    uses: ["The number six", "Building a bridge", "Nail marks", "Covering", "Applying paint"],
+  },
+  samdamsha: {
+    name: "Samdamsha", category: "single", meaning: "Pincers",
+    formation: "Padmakosha with the fingertips repeatedly closing together and opening, like pincers.",
+    uses: ["Generosity", "Fear", "Worship", "The number five", "An offering"],
+  },
+  mukulam: {
+    name: "Mukula (Mukulam)", category: "single", meaning: "Bud",
+    formation: "All five fingertips brought together and pointing up.",
+    uses: ["Water lily", "Eating", "Manmatha's arrows", "A seal", "Navel", "Plantain flower"],
+  },
+  tamarachudam: {
+    name: "Tamrachuda (Tamarachudam)", category: "single", meaning: "Rooster",
+    formation: "Middle finger and thumb join, the index finger is bent like a hook, the ring and little fingers fold into the palm.",
+    uses: ["Rooster", "Crane", "Camel", "Calf", "Writing"],
+  },
+  trishulam: {
+    name: "Trishula (Trishulam)", category: "single", meaning: "Trident",
+    formation: "Thumb holds the little finger bent in the palm; the index, middle and ring fingers are extended.",
+    uses: ["Trident (Shiva)", "Bilva leaf", "The number three"],
+    ns: "Not in the Natyashastra's 24.",
+  },
+
+  // ── Samyuta (double-hand) ────────────────────────────────────────────
+  anjali: {
+    name: "Anjali", category: "double", meaning: "Salutation",
+    formation: "Two Pataka hands with the palms joined.",
+    uses: ["Salutation to gods (above the head)", "To elders (at the face)", "To others (at the chest)"],
+  },
+  kapotham: {
+    name: "Kapota (Kapotham)", category: "double", meaning: "Pigeon",
+    formation: "Anjali with the hands hollowed: fingertips and wrists touching, palms apart.",
+    uses: ["Respectful conversation", "Agreement", "Humility"],
+  },
+  karkatta: {
+    name: "Karkata (Karkatta)", category: "double", meaning: "Crab",
+    formation: "The fingers of both hands interlocked.",
+    uses: ["A crowd", "Blowing a conch", "Stretching the limbs", "Bending a branch"],
+  },
+  swastikam: {
+    name: "Svastika (Swastikam)", category: "double", meaning: "Cross",
+    formation: "Two Pataka hands crossed at the wrists.",
+    uses: ["Crocodile", "Fearlessness", "Argument", "Praise"],
+  },
+  dola: {
+    name: "Dola", category: "double", meaning: "Swing",
+    formation: "Two Pataka hands hanging loosely beside the thighs.",
+    uses: ["Beginning of a dance", "Hurry", "Sadness"],
+  },
+  pushpaputa: {
+    name: "Pushpaputa", category: "double", meaning: "Flower basket",
+    formation: "Two Sarpashirsha hands joined along the little-finger side, forming a cup.",
+    uses: ["Offering flowers", "Arati", "Receiving fruit", "Evening offering (sandhya)"],
+  },
+  utsanga: {
+    name: "Utsanga", category: "double", meaning: "Embrace",
+    formation: "Arms crossed at the chest, each Mrigashirsha hand holding the opposite upper arm.",
+    uses: ["Embrace", "Shyness", "Showing armlets", "Teaching children"],
+  },
+  shivalinga: {
+    name: "Shivalinga", category: "double", meaning: "Shiva's linga",
+    formation: "Right hand in Shikhara placed on the left hand held in Ardhachandra.",
+    uses: ["The Shiva linga"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  katakavardhana: {
+    name: "Katakavardhana", category: "double", meaning: "Linked bracelets",
+    formation: "Two Katakamukha hands crossed at the wrists.",
+    uses: ["Coronation", "Worship", "Marriage"],
+  },
+  kartariswastika: {
+    name: "Kartarisvastika (Kartariswastika)", category: "double", meaning: "Crossed scissors",
+    formation: "Two Kartarimukha hands crossed at the wrists.",
+    uses: ["Branches", "Mountain peaks", "Trees"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  sakata: {
+    name: "Shakata (Sakata)", category: "double", meaning: "Cart",
+    formation: "Two Bhramara hands held facing each other with the middle fingers and thumbs stretched.",
+    uses: ["Demons (rakshasas)"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  shanka: {
+    name: "Shankha (Shanka)", category: "double", meaning: "Conch",
+    formation: "The left thumb is wrapped by the fingers of the right fist; the right thumb touches the left fingertips.",
+    uses: ["Conch shell", "Vishnu"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  chakra: {
+    name: "Chakra", category: "double", meaning: "Discus",
+    formation: "Two Ardhachandra hands placed across each other, palm to palm.",
+    uses: ["Discus (Sudarshana chakra)"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  samputa: {
+    name: "Samputa", category: "double", meaning: "Casket",
+    formation: "Chakra with the fingers curved so the hands close like a box.",
+    uses: ["Concealing something", "A box or casket"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  pasha: {
+    name: "Pasha", category: "double", meaning: "Noose",
+    formation: "Two Suchi hands with the index fingers hooked into each other.",
+    uses: ["Quarrel", "Chain", "Noose"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  kilaka: {
+    name: "Kilaka", category: "double", meaning: "Bond",
+    formation: "Two Mrigashirsha hands with the little fingers hooked together.",
+    uses: ["Affection", "Conversation between lovers"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  matsya: {
+    name: "Matsya", category: "double", meaning: "Fish",
+    formation: "One hand placed on the back of the other, thumbs and little fingers spread out like fins.",
+    uses: ["Fish", "Matsya avatar of Vishnu"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  kurma: {
+    name: "Kurma", category: "double", meaning: "Tortoise",
+    formation: "One hand over the other with the middle fingers bent in and the thumbs and little fingers stretched out like legs.",
+    uses: ["Tortoise", "Kurma avatar of Vishnu"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  varaha: {
+    name: "Varaha", category: "double", meaning: "Boar",
+    formation: "Two Mrigashirsha hands, one on the other, with the thumbs and little fingers interlocked.",
+    uses: ["Boar", "Varaha avatar of Vishnu"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  garuda: {
+    name: "Garuda", category: "double", meaning: "Eagle",
+    formation: "Two Ardhachandra hands crossed at the wrists, palms facing the body, thumbs interlocked.",
+    uses: ["Garuda, Vishnu's eagle"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  nagabandha: {
+    name: "Nagabandha", category: "double", meaning: "Serpent bond",
+    formation: "Two Sarpashirsha hands crossed at the wrists.",
+    uses: ["A pair of serpents", "A bower of creepers"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  khatva: {
+    name: "Khatva", category: "double", meaning: "Cot",
+    formation: "Two Chatura hands held side by side, the index fingers pointing down like the legs of a cot.",
+    uses: ["Cot", "Palanquin"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  berunda: {
+    name: "Bherunda (Berunda)", category: "double", meaning: "Two-headed bird",
+    formation: "Two Kapittha hands joined at the wrists.",
+    uses: ["A pair of birds", "The Bherunda bird"],
+    ns: "Not among the Natyashastra's 13 combined hands.",
+  },
+  avahittha: {
+    name: "Avahittha", category: "double", meaning: "Dissimulation",
+    formation: "Two Alapadma hands held at the chest, then lowered slowly.",
+    uses: ["Love play", "A ball game", "Longing", "Weakness"],
+  },
 };

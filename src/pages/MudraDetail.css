@@ -83,3 +83,32 @@
 @media (max-width: 760px) {
   .detail-grid { grid-template-columns: 1fr; gap: 24px; }
 }
+
+.detail-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.detail-meaning {
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: -6px 0 18px;
+}
+
+.detail-heading {
+  color: var(--maroon);
+  font-size: 1.05rem;
+  margin: 18px 0 6px;
+}
+
+.detail-uses {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+  color: var(--ink);
+}

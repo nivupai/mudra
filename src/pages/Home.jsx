@@ -11,27 +11,33 @@ const FEATURES = [
     desc: "Browse every hasta with reference photos, Sanskrit names, and what each gesture represents.",
   },
   {
+    to: "/abhinaya",
+    title: "Abhinaya",
+    numeral: "II",
+    desc: "Head, eye and neck movements, facial expression, footwork, and the rasas and bhavas they express.",
+  },
+  {
     to: "/flashcards",
     title: "Flashcards",
-    numeral: "II",
+    numeral: "III",
     desc: "Quizlet-style flip cards — flip, shuffle, and sort mudras into 'know it' and 'still learning' piles.",
   },
   {
     to: "/quiz",
     title: "Quiz",
-    numeral: "III",
+    numeral: "IV",
     desc: "Timed multiple-choice rounds that test whether you can name a mudra from its photo (and back again).",
   },
   {
     to: "/recognize",
     title: "Recognize",
-    numeral: "IV",
+    numeral: "V",
     desc: "Hold up a mudra to your webcam and a model trained on hand landmarks guesses which one it is.",
   },
   {
     to: "/natyashastra",
     title: "Nāṭyaśāstra",
-    numeral: "V",
+    numeral: "VI",
     desc: "Search Ghosh's English translation of the Nāṭyaśāstra and read the passages that actually mention it.",
   },
 ];
