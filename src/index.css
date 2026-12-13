@@ -264,51 +264,145 @@ img {
   cursor: not-allowed;
 }
 
-/* Controls you press while studying (previous, next, start, skip...) are
-   filled pills, always with dark lettering on a lighter fill. */
+/* Controls you press while studying are filled pills with no border, in the
+   colours of temple jewellery: gold to move about, pearl for small jobs, and a
+   stone you can see into for the step that matters. */
 .flash-page .btn,
 .quiz-page .btn,
 .recognize-page .btn {
+  /* satin gold: a gentle fall from light to dark, only a faint sheen */
+  --s-light: #cba754;
+  --s-body: #b8913c;
+  --s-dark: #977429;
+  --s-letter: #17140f;
   min-height: 44px;
   padding: 0 24px;
   border: 0;
   border-radius: 999px;
-  background: #efe3be;
-  color: var(--ink-dark);
+  background: radial-gradient(ellipse 80% 60% at 50% 8%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 66%),
+    linear-gradient(180deg, var(--s-light) 0%, var(--s-body) 50%, var(--s-dark) 100%);
+  color: var(--s-letter);
   font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -3px 5px rgba(0, 0, 0, 0.28),
+    0 9px 14px -6px rgba(0, 0, 0, 0.85);
+  transition: filter 0.2s ease, transform 0.2s ease;
 }
 .flash-page .btn:hover,
 .quiz-page .btn:hover,
 .recognize-page .btn:hover {
-  background: #fff6da;
-  color: var(--ink-dark);
+  color: var(--s-letter);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
-.flash-page .btn.secondary,
-.quiz-page .btn.secondary,
-.recognize-page .btn.secondary {
-  background: #b9ac86;
+.flash-page .btn:disabled,
+.quiz-page .btn:disabled,
+.recognize-page .btn:disabled {
+  filter: saturate(0.4) brightness(0.8);
+  transform: none;
+  cursor: default;
 }
-.flash-page .btn.secondary:hover,
-.quiz-page .btn.secondary:hover,
-.recognize-page .btn.secondary:hover {
-  background: #efe3be;
-}
-.flash-page .btn.gold,
-.quiz-page .btn.gold,
-.recognize-page .btn.gold {
-  background: var(--amber);
-}
-.flash-page .btn.gold:hover,
-.quiz-page .btn.gold:hover,
-.recognize-page .btn.gold:hover {
-  background: #ffc766;
-}
+/* small utility buttons (shuffle, reset): pearl */
 .flash-page .btn.small,
 .quiz-page .btn.small,
 .recognize-page .btn.small {
+  --s-light: #f4f0e6;
+  --s-body: #ede6d6;
+  --s-dark: #d0c8b4;
   min-height: 36px;
   padding: 0 18px;
   font-size: 11.5px;
+}
+/* A stone you can see into: dark at the top, light pooling low inside it, one
+   small glint, and a little of its colour thrown on the ground beneath.
+   The main action on a page (start, next question) is the green stone. */
+.flash-page .btn.gold,
+.quiz-page .btn.gold,
+.recognize-page .btn.gold,
+.flash-page .btn.known-btn,
+.flash-page .btn.learning-btn {
+  --g-top: #032413;
+  --g-mid: #083c22;
+  --g-body: #0a4729;
+  --g-glow: 47 196 124;
+  --s-letter: #efe6d2;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse 15px 6px at 26px 13px, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse 6px 3px at calc(100% - 22px) calc(100% - 12px), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse 62% 105% at 60% 112%, rgb(var(--g-glow)) 0%, rgb(var(--g-glow) / 0) 78%),
+    linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 42%, var(--g-body) 100%);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 7px 10px -2px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 3px rgba(255, 255, 255, 0.14), 0 10px 18px -8px rgb(var(--g-glow) / 0.6),
+    0 8px 14px -6px rgba(0, 0, 0, 0.85);
+}
+.flash-page .btn.gold::before,
+.quiz-page .btn.gold::before,
+.recognize-page .btn.gold::before,
+.flash-page .btn.known-btn::before,
+.flash-page .btn.learning-btn::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 3px;
+  height: 30%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+/* still learning: the kemp red stone */
+.flash-page .btn.learning-btn {
+  --g-top: #3b040e;
+  --g-mid: #680c1f;
+  --g-body: #7c1026;
+  --g-glow: 240 67 106;
+}
+
+/* The study pages wear a surya and a chandra either side of the heading,
+   the sun on the left and the moon on the right. */
+.flash-page > .section-title,
+.quiz-page > .section-title,
+.recognize-page > .section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.flash-page > .section-title::before,
+.quiz-page > .section-title::before,
+.recognize-page > .section-title::before,
+.flash-page > .section-title::after,
+.quiz-page > .section-title::after,
+.recognize-page > .section-title::after {
+  content: "";
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background: url(/theme/surya.webp) center / contain no-repeat;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.65));
+}
+.flash-page > .section-title::after,
+.quiz-page > .section-title::after,
+.recognize-page > .section-title::after {
+  background-image: url(/theme/chandra.webp);
+}
+@media (max-width: 600px) {
+  .flash-page > .section-title,
+  .quiz-page > .section-title,
+  .recognize-page > .section-title {
+    gap: 12px;
+  }
+  .flash-page > .section-title::before,
+  .quiz-page > .section-title::before,
+  .recognize-page > .section-title::before,
+  .flash-page > .section-title::after,
+  .quiz-page > .section-title::after,
+  .recognize-page > .section-title::after {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .archive-filters {

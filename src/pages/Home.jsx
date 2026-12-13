@@ -205,6 +205,8 @@ export default function Home() {
       </section>
 
       <footer className="home-footer">
+        {/* the same lotus as the browser tab icon */}
+        <img className="home-lotus reveal" src={asset("favicon-180.png")} alt="" aria-hidden="true" width="48" height="48" />
         <p>Mudra photographs: Bharatanatyam Mudra Dataset, CC BY-SA 4.0, backgrounds removed</p>
       </footer>
     </div>

@@ -10,9 +10,9 @@ const LINKS = [
     children: [
       { to: "/flashcards", label: "Flashcards" },
       { to: "/quiz", label: "Quiz" },
+      { to: "/recognize", label: "Practice" },
     ],
   },
-  { to: "/recognize", label: "Practice" },
   { to: "/natyashastra", label: "Natyashastra" },
 ];
 

@@ -128,11 +128,17 @@
   transition: background 0.2s ease, color 0.2s ease;
 }
 .practice-set:hover {
-  color: var(--amber);
+  color: #f1ede2;
 }
-.practice-set.active {
-  background: var(--amber);
-  color: var(--ink-dark);
+/* the chosen set is the same satin gold as the study buttons */
+.practice-set.active,
+.practice-set.active:hover {
+  background: radial-gradient(ellipse 80% 60% at 50% 8%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 66%),
+    linear-gradient(180deg, #cba754 0%, #b8913c 50%, #977429 100%);
+  color: #17140f;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -3px 5px rgba(0, 0, 0, 0.28);
 }
 .recognize-video-wrap.success {
   box-shadow: 0 0 0 3px var(--amber), 0 0 50px rgba(240, 176, 74, 0.6);

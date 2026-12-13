@@ -13,11 +13,11 @@
   font-size: 15px;
 }
 .known-count {
-  color: var(--good);
+  color: #4fb27c;
   font-weight: 600;
 }
 .learning-count {
-  color: var(--bad);
+  color: #d9607a;
   font-weight: 600;
 }
 .flash-stage {
@@ -159,18 +159,7 @@
 .flash-utility {
   margin-top: 6px;
 }
-.flash-page .btn.known-btn {
-  background: var(--good);
-}
-.flash-page .btn.known-btn:hover {
-  background: #bfe8c6;
-}
-.flash-page .btn.learning-btn {
-  background: var(--bad);
-}
-.flash-page .btn.learning-btn:hover {
-  background: #f7b29b;
-}
+/* "I know it" in bottle green, "still learning" in deep teal */
 @media (max-width: 500px) {
   .flashcard {
     max-width: 280px;
