@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { search } from "../data/natyashastraSearch";
+import { plain } from "../data/plainText";
 import { retrieve } from "../data/natyashastraRetrieval";
 import { MODELS, answer, checkSupport, interrupt, isModelCached, loadEngine } from "../data/natyaLLM";
 import "./NatyaShastra.css";
 
 const EXAMPLES = [
-  "How did Brahmā create the Nāṭyaveda?",
+  "How did Brahma create the Natyaveda?",
   "What are the eight rasas?",
   "How is the playhouse built?",
-  "What is the difference between rasa and bhāva?",
+  "What is the difference between rasa and bhava?",
   "hasta mudras",
 ];
 
@@ -35,7 +37,7 @@ function writePref(size) {
 // numbered source cards below it.
 function renderAnswer(text, sourceCount) {
   // Small models sometimes write "passage 2" instead of "[2]"; link those too.
-  text = text.replace(/\b(passages?) (\d+)\b/gi, "$1 [$2]");
+  text = plain(text).replace(/\b(passages?) (\d+)\b/gi, "$1 [$2]");
   return text.split(/(\[\d+\])/g).map((part, i) => {
     const m = part.match(/^\[(\d+)\]$/);
     if (m && Number(m[1]) >= 1 && Number(m[1]) <= sourceCount) {
@@ -81,7 +83,9 @@ function excerptAround(text, terms, radius = 220) {
 }
 
 export default function NatyaShastra() {
-  const [query, setQuery] = useState("");
+  // ?q=... comes from the "Search the Natyashastra" link on a mudra page.
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(() => params.get("q") || "");
   const [results, setResults] = useState([]);
   const [status, setStatus] = useState("idle"); // idle | loading | done
   const debounceRef = useRef(null);
@@ -159,15 +163,15 @@ export default function NatyaShastra() {
     ask(query);
   }
 
-  const terms = query.trim().split(/\s+/).filter((w) => w.length > 2);
+  const terms = plain(query).trim().split(/\s+/).filter((w) => w.length > 2);
   const showAsked = asked && asked.question === query.trim();
 
   return (
     <div className="container natya-page">
-      <h1 className="section-title">Ask the Nāṭyaśāstra</h1>
+      <h1 className="section-title">Ask the Natyashastra</h1>
       <p className="section-sub">
         Ask a question about Manomohan Ghosh's English translation of the
-        Nāṭyaśāstra (Vol. I). It finds the most relevant passages, with their
+        Natyashastra (Vol. I). It finds the most relevant passages, with their
         chapter and page, and an optional AI guide that runs entirely in your
         browser can answer from those passages, citing each one. The guide is
         a small model and can make mistakes, so check its citations.
@@ -223,11 +227,11 @@ export default function NatyaShastra() {
             {results.map((r) => (
               <article key={r.id} className="natya-result">
                 <div className="natya-result-meta">
-                  {r.chapter && <span className="natya-chapter">{r.chapter}</span>}
+                  {r.chapter && <span className="natya-chapter">{plain(r.chapter)}</span>}
                   <span className="natya-page-num">p. {r.page}</span>
                 </div>
                 <p className="natya-excerpt">
-                  {highlight(excerptAround(r.text, terms), terms)}
+                  {highlight(excerptAround(plain(r.text), terms), terms)}
                 </p>
               </article>
             ))}
@@ -321,11 +325,11 @@ function AskedView({ asked, aiReady }) {
             <div className="natya-result-meta">
               <span className="natya-chapter">
                 <span className="natya-src-num">{i + 1}</span>
-                {r.chapter || "Front matter"}
+                {plain(r.chapter) || "Front matter"}
               </span>
               <span className="natya-page-num">p. {r.page}</span>
             </div>
-            <p className="natya-excerpt">{r.text}</p>
+            <p className="natya-excerpt">{plain(r.text)}</p>
           </article>
         ))}
       </div>

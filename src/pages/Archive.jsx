@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { SINGLE_HAND, DOUBLE_HAND, MUDRAS } from "../data/mudras";
+import { SINGLE_HAND, DOUBLE_HAND, MUDRAS, matchesMudra } from "../data/mudras";
 import "./Archive.css";
 
 function MudraGrid({ mudras }) {
@@ -22,7 +22,7 @@ export default function Archive() {
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
-  const matches = (m) => !q || m.name.toLowerCase().includes(q);
+  const matches = (m) => matchesMudra(m, q);
 
   const singles = useMemo(() => SINGLE_HAND.filter(matches), [q]);
   const doubles = useMemo(() => DOUBLE_HAND.filter(matches), [q]);

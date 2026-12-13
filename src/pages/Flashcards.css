@@ -1,5 +1,6 @@
 .flash-page {
-  padding: 32px 0 60px;
+  padding-top: 32px;
+  padding-bottom: 60px;
 }
 
 .flash-controls {
