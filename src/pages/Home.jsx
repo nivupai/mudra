@@ -1,169 +1,212 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MUDRAS, SINGLE_HAND, DOUBLE_HAND } from "../data/mudras";
+import { asset } from "../data/asset";
 import "./Home.css";
 
-const BASE = import.meta.env.BASE_URL;
-
-// The hero carving. Put the photo at public/landing/karana.jpg and fill in
-// its credit here (most free photos, e.g. on Wikimedia Commons, require one).
-const HERO = {
-  src: `${BASE}landing/karana.jpg`,
-  alt: "Stone relief of a dancer in the Karihasta karana, one arm swung across the body like an elephant's trunk, between two attendants",
-  caption: "The Karihasta karana, carved in stone",
-  credit: "", // e.g. "Photo: Jean-Pierre Dalbera, CC BY 2.0"
-};
-
 const MARGAM = [
-  { name: "Alarippu", text: "An opening invocation of pure dance that \"blossoms\" the body, from the eyes and neck out to the arms and feet." },
-  { name: "Jatiswaram", text: "Pure dance set to a melody of musical syllables, where the dancer weaves rhythmic patterns (korvais)." },
-  { name: "Shabdam", text: "The first piece with words. Short episodes in praise of a deity or patron introduce abhinaya." },
-  { name: "Varnam", text: "The centrepiece of the recital, alternating demanding footwork with long passages of expression." },
-  { name: "Padam", text: "A slow, lyrical song where the dancer explores a single emotion, often a heroine's love or longing." },
-  { name: "Tillana", text: "A fast, joyful finale of pure dance with sculpturesque poses and intricate rhythm." },
-  { name: "Mangalam", text: "A short closing prayer of thanks to the gods, the teacher and the audience." },
+  { name: "Alarippu", text: "An invocation that wakes the body, from the eyes outward." },
+  { name: "Jatiswaram", text: "Pure dance woven to a melody of musical syllables." },
+  { name: "Shabdam", text: "The first words, and the first expression." },
+  { name: "Varnam", text: "The centrepiece: footwork and long passages of abhinaya." },
+  { name: "Padam", text: "A slow song that explores a single emotion." },
+  { name: "Tillana", text: "A fast, joyful finale of rhythm and sculpted poses." },
+  { name: "Mangalam", text: "A closing prayer of thanks." },
 ];
+
+// Karana panels from the Chidambaram gateways. To add one, put the photo in
+// public/landing and add a line here with its pixel size.
+const KARANAS = [
+  {
+    src: "landing/karana.jpg",
+    w: 934,
+    h: 1000,
+    caption: "Karihasta karana",
+    alt: "Stone relief of a dancer in the Karihasta karana between two attendants",
+  },
+  {
+    src: "landing/karana-2.jpg",
+    w: 1400,
+    h: 1084,
+    caption: "Karana panel, Chidambaram",
+    alt: "Stone relief of a dancer in a wide stance with one arm stretched out, between two smaller figures",
+  },
+];
+
+// The path through the margam rises and dips from one piece to the next, so
+// each arch meets its neighbour and the marker sits on the crest or trough.
+const ARCH_UP = "M0 30 Q50 -18 100 30";
+const ARCH_DOWN = "M0 30 Q50 78 100 30";
 
 export default function Home() {
   return (
-    <div className="landing">
-      <section className="landing-hero">
-        <div className="container landing-hero-inner">
-          <div className="landing-hero-copy">
-            <p className="hero-kicker">An interactive hasta kosha</p>
-            <h1>Natya Archive</h1>
-            <p className="landing-hero-text">
-              Learn the {MUDRAS.length} hastas of Bharatanatyam: study them, test
-              yourself, and practice with your camera.
-            </p>
-            <p className="landing-hero-cta">
-              Touch the dancer to begin <span aria-hidden="true">→</span>
-            </p>
-          </div>
-
-          <Link to="/learn" className="karana-portal" aria-label="Begin: go to the learning pages">
-            <KaranaImage />
-            <span className="karana-portal-label">Enter</span>
+    <div className="home">
+      <section className="home-hero">
+        <div className="home-hero-inner">
+          <Link to="/learn" className="home-idol" aria-label="Enter: archive, study and practice">
+            <div className="home-halo" aria-hidden="true" />
+            <img
+              src={asset("theme/nataraja.webp")}
+              alt="Bronze idol of Shiva as Nataraja dancing inside a ring of flames"
+              width="926"
+              height="1100"
+            />
           </Link>
-        </div>
-        <a href="#intro" className="landing-scroll">
-          Scroll to read about the dance
-          <span aria-hidden="true">↓</span>
-        </a>
-      </section>
-
-      <section id="intro" className="landing-section">
-        <div className="container landing-prose">
-          <p className="landing-eyebrow">The dance</p>
-          <h2>What is Bharatanatyam?</h2>
-          <p>
-            Bharatanatyam is a classical dance of Tamil Nadu, in South India.
-            It grew out of the dance of temples and royal courts, where it was
-            long known as sadir, and took its present name and stage form in
-            the 1930s through revivalists such as Rukmini Devi Arundale.
-          </p>
-          <p>
-            Three threads run through every performance. <strong>Nritta</strong> is
-            pure dance: rhythm, line and footwork with no story. <strong>Nritya</strong> joins
-            movement to meaning, using the hands, face and eyes to show
-            emotion. <strong>Natya</strong> is drama, where the dancer becomes the
-            characters of a story.
-          </p>
+          <img className="home-ledge" src={asset("theme/ledge.jpg")} alt="" aria-hidden="true" />
         </div>
       </section>
 
-      <section className="landing-section landing-stone">
-        <div className="container landing-prose">
-          <p className="landing-eyebrow">Dance carved in stone</p>
-          <h2>The 108 karanas</h2>
-          <p>
-            Bharata's Natyashastra, the oldest Indian text on the performing
-            arts, names and defines 108 karanas: units of dance that join a
-            position of the body, the hands and the feet.
-          </p>
-          <p>
-            Medieval South Indian temples carved them into stone. The
-            Brihadeeswarar temple in Thanjavur, built by Rajaraja Chola around
-            1000 CE, shows Shiva dancing 81 of them. At the Nataraja temple in
-            Chidambaram, the great towers (gopurams) are lined with karana
-            panels, and the east tower shows all 108, so dancers today can
-            still read them panel by panel.
-          </p>
+      <section className="home-shlokam" aria-label="Shlokam">
+        <div className="home-shlokam-glow" aria-hidden="true" />
+        <div className="slab lt home-tablet reveal">
+          <div className="home-tablet-light" aria-hidden="true" />
+          <div className="shlokam">
+            <p>Yatho hasta thatho drishti,</p>
+            <p>Yatho drishti thatho manah,</p>
+            <p>Yatho manah thatho bhaava,</p>
+            <p>Yatho bhaava thatho rasa.</p>
+          </div>
+          <div className="shlokam-rule" aria-hidden="true" />
+          <div className="shlokam-meaning">
+            <p>Where the hands (hasta) are, go the eyes (drishti);</p>
+            <p>where the eyes are, goes the mind (manah);</p>
+            <p>where the mind goes, there is an expression of inner feeling (bhaava);</p>
+            <p>and where there is bhaava, mood or sentiment (rasa) is evoked.</p>
+          </div>
         </div>
       </section>
 
-      <section className="landing-section">
-        <div className="container landing-prose">
-          <p className="landing-eyebrow">The language of the hands</p>
-          <h2>Hastas</h2>
+      <section className="home-what reveal">
+        <h2>
+          What is <em>Bharatanatyam?</em>
+        </h2>
+        <div className="home-what-text">
           <p>
-            A hasta (or mudra) is a hand gesture with meaning. The Abhinaya
-            Darpana, the text most Bharatanatyam schools learn from, divides
-            them into single-hand gestures (asamyukta) and double-hand
-            gestures (samyukta). One hasta can show many things: Pathaka, a
-            flat open hand, can be a cloud, a forest, a river, a blessing or an
-            oath, depending on how it moves and where it is held. Its uses are
-            called viniyoga.
+            Bharatanatyam is one of the most ancient dance styles of India endowed with a divine origin. It is a
+            sacred form of worship in which Lord Nataraja is revered as the Lord of dancers. The word ‘Bharata’ is
+            composed of three syllables namely, Bha for bhava, Ra for raga, and Ta for tala, each signifying
+            expression, melody, and rhythm respectively. The word ‘Natyam’ means dance. Hence, Bharatanatyam means
+            dance that involves the three principal aspects of expression, melody, and rhythm. The dance style
+            contains two main components of Nritta and Nritya. Nritta is the purely rhythmic aspect, which
+            incorporates exquisite movements and intricate footwork, while Nritya embodies the interpretive abhinaya.
+            This art of storytelling enables dancers to portray characters, and narrate the contents of the song or
+            poetry.
           </p>
           <p>
-            This archive has {SINGLE_HAND.length} single-hand and{" "}
-            {DOUBLE_HAND.length} double-hand hastas, each with photos, how to
-            form it, its uses, and what Bharata wrote about it.
+            According to the Sanskrit text Natyashastra, Lord Brahma Himself created the art of dance as a medium of
+            expression and spirituality that would be accessible to all people. He combined literature from the Rig
+            Veda, song from the Sama Veda, expression from the Yajur Veda and Rasa or the aesthetic experience from
+            the Atharva Veda to create the fifth Veda known as the ‘Natya Veda’. Lord Brahma passed on this Natya Veda
+            to his son, sage Bharata, who passed it on to his 100 sons. Thus this divine art descended from the
+            heavens to Earth.
           </p>
-          <Link to="/archive" className="btn">Browse the hastas</Link>
+        </div>
+        <p className="home-credit">nateshadance.com</p>
+      </section>
+
+      <section className="home-nataraja">
+        <div className="home-cols">
+          <div className="home-chola reveal">
+            <div className="home-halo" aria-hidden="true" />
+            <img
+              src={asset("theme/nataraja-chola.webp")}
+              alt="Chola bronze of Shiva dancing on the figure of Apasmara"
+              width="770"
+              height="1000"
+              loading="lazy"
+            />
+          </div>
+          <div className="reveal" style={{ "--reveal-delay": "0.25s" }}>
+            <p className="eyebrow">Lord of the dance</p>
+            <h2>Nataraja</h2>
+            <p className="home-body">
+              Shiva as Nataraja dances the ananda tandava, the dance of bliss, at Chidambaram. One foot presses down
+              Apasmara, the figure of ignorance; the other lifts free.
+            </p>
+            <p className="home-body">
+              A Nataraja stands at the side of the stage in most Bharatanatyam recitals, and a dancer's first gesture
+              is a namaskaram to him, to the teacher and to the earth she is about to dance on.
+            </p>
+            <div className="slab lt home-tablet small">
+              <div className="home-tablet-light" aria-hidden="true" />
+              <div className="shlokam">
+                <p>Angikam bhuvanam yasya</p>
+                <p>Vachikam sarva vangmayam</p>
+                <p>Aharyam chandra taradi</p>
+                <p>Tam namah satvikam sivam.</p>
+              </div>
+              <div className="shlokam-rule" aria-hidden="true" />
+              <div className="shlokam-meaning">
+                <p>Whose limbs are the world,</p>
+                <p>whose song and poetry are the essence of all language,</p>
+                <p>whose costume is the moon and the stars,</p>
+                <p>we bow to Him (Lord Shiva), the benevolent One.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="landing-section landing-margam">
-        <div className="container">
-          <div className="landing-prose">
-            <p className="landing-eyebrow">The recital</p>
-            <h2>The margam</h2>
-            <p>
-              A traditional Bharatanatyam recital follows a path, or margam,
-              that moves from pure dance into expression and back again.
+      <section className="home-karanas">
+        <div className="home-karanas-wall wallbg reveal fade-only" aria-hidden="true" />
+        <div className="home-karanas-light reveal fade-only" aria-hidden="true" />
+        <div className="home-karanas-inner">
+          <div className="home-karanas-text reveal">
+            <h2>
+              The <em>karanas</em>
+            </h2>
+            <p className="home-body">
+              The Natyashastra defines 108 karanas, units of dance that join a pose of the body, the hands and the
+              feet. The gateways of the Chidambaram temple carry them panel by panel, each in its own stone frame, so
+              a dancer today can still read them.
             </p>
           </div>
-          <ol className="margam-list">
-            {MARGAM.map((m) => (
-              <li key={m.name}>
+          <div className="home-karana-row">
+            {KARANAS.map((k, i) => (
+              <figure
+                key={k.src}
+                className="home-karana reveal"
+                style={{ "--ar": k.w / k.h, "--reveal-delay": `${i * 0.25}s` }}
+              >
+                <div className="home-karana-frame">
+                  <img src={asset(k.src)} alt={k.alt} width={k.w} height={k.h} loading="lazy" />
+                </div>
+                <figcaption>{k.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-margam">
+        <div className="reveal">
+          <p className="eyebrow">The recital</p>
+          <h2>
+            The <em>margam</em>
+          </h2>
+        </div>
+        {/* When the path scrolls into view the line is drawn slowly from the
+            first piece to the last; each marker and its text appear as the
+            line reaches them (--i is the piece's place in the order). */}
+        <ol className="margam-path reveal">
+          {MARGAM.map((m, i) => (
+            <li key={m.name} className={"margam-stop " + (i % 2 ? "down" : "up")} style={{ "--i": i }}>
+              <svg className="margam-wave" aria-hidden="true" viewBox="0 0 100 60" preserveAspectRatio="none">
+                <path d={i % 2 ? ARCH_DOWN : ARCH_UP} vectorEffect="non-scaling-stroke" />
+              </svg>
+              <span className="margam-dot" aria-hidden="true">
+                <span />
+              </span>
+              <div className="margam-text">
                 <h3>{m.name}</h3>
                 <p>{m.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="landing-section landing-end">
-        <div className="container landing-prose landing-center">
-          <h2>Ready to begin?</h2>
-          <Link to="/learn" className="btn gold">Start learning</Link>
-          <p className="landing-credit">
-            Mudra photos from the Bharatanatyam Mudra Dataset (Jisha Raj R.,
-            College of Engineering Attingal), CC BY-SA 4.0.
-            {HERO.credit && <> Hero carving: {HERO.credit}.</>}
-          </p>
-        </div>
-      </section>
+      <footer className="home-footer">
+        <p>Mudra photographs: Bharatanatyam Mudra Dataset, CC BY-SA 4.0, backgrounds removed</p>
+      </footer>
     </div>
-  );
-}
-
-function KaranaImage() {
-  const [missing, setMissing] = useState(false);
-  if (missing) {
-    // Shown until public/landing/karana.jpg is added.
-    return (
-      <span className="karana-frame karana-placeholder">
-        <span>Add a karana photo at public/landing/karana.jpg</span>
-      </span>
-    );
-  }
-  return (
-    <span className="karana-frame">
-      <img src={HERO.src} alt={HERO.alt} onError={() => setMissing(true)} />
-      <span className="karana-caption">{HERO.caption}</span>
-    </span>
   );
 }

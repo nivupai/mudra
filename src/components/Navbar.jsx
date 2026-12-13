@@ -4,7 +4,6 @@ import { NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 const LINKS = [
-  { to: "/", label: "Home" },
   { to: "/archive", label: "Archive" },
   {
     label: "Study",
@@ -29,7 +28,7 @@ function StudyDropdown({ item }) {
     if (!open) return;
     function place() {
       const r = triggerRef.current?.getBoundingClientRect();
-      if (r) setCoords({ top: r.bottom + 8, left: r.left });
+      if (r) setCoords({ top: r.bottom + 12, left: r.left + r.width / 2 });
     }
     place();
     window.addEventListener("resize", place);
@@ -92,9 +91,9 @@ function StudyDropdown({ item }) {
 export default function Navbar() {
   return (
     <header className="navbar">
-      <div className="container navbar-inner">
+      <div className="navbar-inner">
         <NavLink to="/" className="brand">
-          <span className="brand-mark">ॐ</span> Natya Archive
+          Natya Archive
         </NavLink>
         <nav className="nav-links">
           {LINKS.map((l) =>
@@ -105,7 +104,6 @@ export default function Navbar() {
                 key={l.to}
                 to={l.to}
                 className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
-                end={l.to === "/"}
               >
                 {l.label}
               </NavLink>

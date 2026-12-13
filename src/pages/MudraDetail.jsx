@@ -14,98 +14,137 @@ export default function MudraDetail() {
 
   if (!mudra) {
     return (
-      <div className="container detail-page">
-        <p>Mudra not found.</p>
-        <Link to="/archive" className="btn secondary">Back to archive</Link>
+      <div className="container">
+        <h1 className="section-title">Mudra not found</h1>
+        <Link to="/archive" className="btn secondary">All hastas</Link>
       </div>
     );
   }
 
   const related = mudra.related.map(getMudra).filter(Boolean);
-  const otherSpellings = mudra.aka.filter((a) => a.toLowerCase() !== mudra.name.toLowerCase());
 
   return (
-    <div className="container detail-page">
-      <Link to="/archive" className="back-link">← Back to archive</Link>
+    <div className="detail-page">
+      <div className="detail-band wallbg">
+        <div className="detail-band-light" aria-hidden="true" />
+        <div className="detail-band-inner">
+          <Link to="/archive" className="detail-back">← All hastas</Link>
 
-      <div className="detail-grid">
-        <div className="detail-gallery">
-          <div className="detail-main-img">
-            <img src={mudra.images[active]} alt={mudra.name} />
-          </div>
-          <div className="detail-thumbs">
-            {mudra.images.map((src, i) => (
-              <button
-                key={src}
-                className={"detail-thumb" + (i === active ? " active" : "")}
-                onClick={() => setActive(i)}
-                aria-label={`Photo ${i + 1}`}
-              >
-                <img src={src} alt="" />
-              </button>
-            ))}
-          </div>
+          <section className="detail-top">
+            <div className="detail-gallery reveal">
+              <div className="niche detail-niche">
+                <div className="niche-pic">
+                  <div className="niche-glow" aria-hidden="true" />
+                  <img className="niche-hand detail-hand" src={mudra.images[active]} alt={`A hand in ${mudra.name}`} />
+                </div>
+              </div>
+              {mudra.images.length > 1 && (
+                <div className="detail-thumbs">
+                  {mudra.images.map((src, i) => (
+                    <button
+                      key={src}
+                      className={"detail-thumb" + (i === active ? " active" : "")}
+                      onClick={() => setActive(i)}
+                      aria-label={`Photo ${i + 1} of ${mudra.images.length}`}
+                      aria-pressed={i === active}
+                    >
+                      <img src={src} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="detail-info reveal">
+              <p className="eyebrow">
+                {mudra.category === "single" ? "Single hand · Asamyukta" : "Double hand · Samyukta"}
+              </p>
+              <h1 style={{ "--len": Math.max(mudra.name.length, 6) }}>{mudra.name}</h1>
+              {mudra.formation && (
+                <>
+                  <h2 className="detail-h leaf-label">How to form it</h2>
+                  <p className="detail-form">{mudra.formation}</p>
+                </>
+              )}
+
+              <div className="detail-actions">
+                <Link to={`/recognize?mudra=${mudra.slug}`} className="btn">
+                  Practise with the camera →
+                </Link>
+                <Link to="/flashcards" className="btn secondary">Flashcards →</Link>
+              </div>
+            </div>
+          </section>
         </div>
-
-        <div className="detail-info">
-          <span className={`pill ${mudra.category}`}>
-            {mudra.category === "single" ? "Single hand (Asamyukta)" : "Double hand (Samyukta)"}
-          </span>
-          <h1>{mudra.name}</h1>
-          {mudra.meaning && <p className="detail-meaning">{mudra.meaning}</p>}
-          {otherSpellings.length > 0 && (
-            <p className="detail-aka">Also written {otherSpellings.join(", ")}</p>
-          )}
-          <p className="detail-desc">{mudra.description}</p>
-
-          {mudra.formation && (
-            <section className="detail-section">
-              <h2>How to form it</h2>
-              <p>{mudra.formation}</p>
-            </section>
-          )}
-
-          {mudra.uses.length > 0 && (
-            <section className="detail-section">
-              <h2>Uses (viniyoga)</h2>
-              <ul className="detail-uses">
-                {mudra.uses.map((u) => (
-                  <li key={u}>{u}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <div className="detail-actions">
-            <Link to={`/recognize?mudra=${mudra.slug}`} className="btn gold">
-              Practice with the camera
-            </Link>
-            <Link to="/flashcards" className="btn secondary">Flashcards</Link>
-          </div>
-        </div>
+        <div className="detail-band-fade" aria-hidden="true" />
       </div>
 
-      {related.length > 0 && (
-        <section className="detail-block">
-          <h2 className="detail-block-title">Don't confuse with</h2>
-          <div className="detail-related">
-            {related.map((r) => (
-              <Link key={r.slug} to={`/archive/${r.slug}`} className="detail-related-card">
-                <img src={r.images[0]} alt="" loading="lazy" />
-                <div>
-                  <strong>{r.name}</strong>
-                  <span>{r.description}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <div className="detail-lower">
+        {mudra.uses.length > 0 && (
+          <section className="detail-block reveal">
+            <h2>What it can show</h2>
+            <p className="detail-kicker">Viniyoga</p>
+            <ul className="detail-uses">
+              {mudra.uses.map((u) => (
+                <li key={u}>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+                    <circle cx="8" cy="8" r="7" fill="#E08A1E" />
+                    <circle cx="8" cy="8" r="3.5" fill="#F2B54C" />
+                  </svg>
+                  {u}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-      <NatyashastraPassage mudra={mudra} />
+        <NatyashastraPassage mudra={mudra} />
+
+        {related.length > 0 && (
+          <section className="detail-block reveal">
+            <h2>Don't confuse with</h2>
+            <div className="detail-related">
+              {related.map((r) => (
+                <Link key={r.slug} to={`/archive/${r.slug}`} className="detail-related-card">
+                  <div className="niche detail-mini">
+                    <div className="niche-pic">
+                      <div className="niche-glow" aria-hidden="true" />
+                      <img className="niche-hand" src={r.images[0]} alt="" loading="lazy" />
+                    </div>
+                  </div>
+                  <div>
+                    <strong>{r.name}</strong>
+                    <span>{r.description}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
+
+// Break a long passage into palm-leaf sized pieces at sentence ends.
+function leaves(text, size = 260) {
+  const sentences = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+  const out = [];
+  let cur = "";
+  for (const s of sentences) {
+    // a piece that starts in lower case follows an abbreviation like "lit.", not a sentence end
+    if (cur && (cur + s).length > size && !/^[a-z]/.test(s.trim())) {
+      out.push(cur.trim());
+      cur = s;
+    } else {
+      cur += s;
+    }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+const LEAVES_SHOWN = 2;
 
 function NatyashastraPassage({ mudra }) {
   const ns = mudra.natyashastra;
@@ -130,12 +169,19 @@ function NatyashastraPassage({ mudra }) {
     };
   }, [mudra.slug, ns]);
 
-  const searchTerm = ns ? ns.name : mudra.name;
-  const searchLink = `/natyashastra?q=${encodeURIComponent(searchTerm)}`;
+  // a hasta Bharata describes opens at its verse in chapter 9; the others search
+  const readLink = ns
+    ? `/natyashastra/9?hasta=${encodeURIComponent(ns.name)}`
+    : `/natyashastra/search?q=${encodeURIComponent(mudra.name)}`;
+  const loaded = ns && passage && passage !== "error" && passage.text;
+  const all = loaded ? leaves(passage.text) : [];
+  const shown = expanded ? all : all.slice(0, LEAVES_SHOWN);
 
   return (
-    <section className="detail-block detail-ns">
-      <h2 className="detail-block-title">In the Natyashastra</h2>
+    <section className="detail-block detail-ns reveal">
+      <h2>
+        In the <em>Natyashastra</em>
+      </h2>
 
       {!ns && (
         <p className="detail-ns-note">
@@ -150,31 +196,28 @@ function NatyashastraPassage({ mudra }) {
         <p className="detail-ns-note">Couldn't load the passage. Try the search instead.</p>
       )}
 
-      {ns && passage && passage !== "error" && passage.text && (
+      {loaded && (
         <>
-          <p className="detail-ns-note">
-            Bharata calls this hasta <strong>{ns.name}</strong>. Here is how he
-            defines it and what it shows (chapter 9, The Gestures of Hands,
-            {passage.pages.length > 1 ? "pages" : "page"} {passage.pages.join("–")}). The Natyashastra is older than
-            the Abhinaya Darpana, so the form or uses can differ from what you
-            learn in class.
-          </p>
-          <blockquote
-            className={"detail-ns-quote" + (passage.text.length > 420 && !expanded ? " clamped" : "")}
-          >
-            {passage.text}
-          </blockquote>
-          {passage.text.length > 420 && (
+          <p className="detail-kicker">Chapter 9</p>
+          <div className="olai-stack">
+            {shown.map((t, i) => (
+              <div key={i} className={"olai" + (i % 2 ? " o2" : "")}>
+                <span className="olai-hole left" aria-hidden="true" />
+                <span className="olai-hole right" aria-hidden="true" />
+                <p>{t}</p>
+              </div>
+            ))}
+          </div>
+          {all.length > LEAVES_SHOWN && (
             <button className="detail-ns-more" onClick={() => setExpanded((e) => !e)}>
               {expanded ? "Show less" : "Read the full passage"}
             </button>
           )}
-          <p className="detail-ns-credit">Manomohan Ghosh's English translation (1951).</p>
         </>
       )}
 
-      <Link to={searchLink} className="btn secondary detail-ns-search">
-        Search the Natyashastra for {searchTerm}
+      <Link to={readLink} className="detail-ns-search">
+        {ns ? "Read this in chapter 9 →" : `Search the Natyashastra for ${mudra.name} →`}
       </Link>
     </section>
   );

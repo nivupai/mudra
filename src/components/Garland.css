@@ -1,0 +1,46 @@
+.garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.garland-top {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 0;
+  height: 140px;
+  background: url(/theme/jasmine-top.webp) 0 0 / 960px 140px repeat-x;
+  transform-origin: 50% 0;
+  animation: sway2 11s ease-in-out infinite;
+}
+.garland-drape {
+  position: absolute;
+  top: 0;
+  height: auto;
+  max-width: none;
+  transform-origin: 50% 0;
+}
+.garland-drape.left { left: 0; width: min(15%, 220px); }
+.garland-drape.right { right: 0; width: min(14%, 200px); }
+.garland.wide .garland-drape.left { width: min(19.5%, 280px); }
+.garland.wide .garland-drape.right { width: min(18%, 260px); }
+.garland-drape.d1 { animation: sway 9s ease-in-out infinite; }
+.garland-drape.d2 { animation: sway2 7s ease-in-out -2s infinite; }
+@keyframes sway {
+  0%, 100% { transform: skewX(-1.1deg); }
+  50% { transform: skewX(1.1deg); }
+}
+@keyframes sway2 {
+  0%, 100% { transform: skewX(0.9deg); }
+  50% { transform: skewX(-1.3deg); }
+}
+@media (max-width: 900px) {
+  .garland-drape { display: none; }
+}
+@media (max-width: 700px) {
+  .garland-top { height: 100px; background-size: 686px 100px; }
+}

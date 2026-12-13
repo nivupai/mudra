@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { search } from "../data/natyashastraSearch";
 import { plain } from "../data/plainText";
 import { retrieve } from "../data/natyashastraRetrieval";
+import { loadLocs, loadReaderIndex } from "../data/natyashastraReader";
 import { MODELS, answer, checkSupport, interrupt, isModelCached, loadEngine } from "../data/natyaLLM";
 import "./NatyaShastra.css";
 
@@ -89,6 +90,14 @@ export default function NatyaShastra() {
   const [results, setResults] = useState([]);
   const [status, setStatus] = useState("idle"); // idle | loading | done
   const debounceRef = useRef(null);
+  // chapter and verse of every passage, so a result can open in the reader
+  const [locs, setLocs] = useState(null);
+  const [chapters, setChapters] = useState([]);
+
+  useEffect(() => {
+    loadLocs().then(setLocs).catch(() => {});
+    loadReaderIndex().then(setChapters).catch(() => {});
+  }, []);
 
   // AI answer state
   const [support, setSupport] = useState("checking"); // checking | ok | no-webgpu
@@ -130,7 +139,7 @@ export default function NatyaShastra() {
     setStatus("loading");
     clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(async () => {
-      const r = await search(query);
+      const r = await search(query, 20);
       setResults(r);
       setStatus("done");
     }, 250);
@@ -168,13 +177,14 @@ export default function NatyaShastra() {
 
   return (
     <div className="container natya-page">
-      <h1 className="section-title">Ask the Natyashastra</h1>
+      <Link to="/natyashastra" className="natya-back">← All chapters</Link>
+      <h1 className="section-title">Search the text</h1>
       <p className="section-sub">
-        Ask a question about Manomohan Ghosh's English translation of the
-        Natyashastra (Vol. I). It finds the most relevant passages, with their
-        chapter and page, and an optional AI guide that runs entirely in your
-        browser can answer from those passages, citing each one. The guide is
-        a small model and can make mistakes, so check its citations.
+        Search Manomohan Ghosh's English translation, or ask a question. Each
+        passage opens in its chapter at the verse. An optional AI guide that
+        runs entirely in your browser can answer from the passages, citing
+        each one. It is a small model and can make mistakes, so check its
+        citations.
       </p>
 
       <AiPanel support={support} ai={ai} progress={progress} onEnable={enableAi} />
@@ -211,7 +221,7 @@ export default function NatyaShastra() {
       )}
 
       {showAsked ? (
-        <AskedView asked={asked} aiReady={ai === "ready"} />
+        <AskedView asked={asked} aiReady={ai === "ready"} locs={locs} />
       ) : (
         <>
           {status === "loading" && <p className="natya-status">Searching…</p>}
@@ -223,19 +233,7 @@ export default function NatyaShastra() {
               Keyword matches. Press Enter to {ai === "ready" ? "ask the guide" : "find the best passages"}.
             </p>
           )}
-          <div className="natya-results">
-            {results.map((r) => (
-              <article key={r.id} className="natya-result">
-                <div className="natya-result-meta">
-                  {r.chapter && <span className="natya-chapter">{plain(r.chapter)}</span>}
-                  <span className="natya-page-num">p. {r.page}</span>
-                </div>
-                <p className="natya-excerpt">
-                  {highlight(excerptAround(plain(r.text), terms), terms)}
-                </p>
-              </article>
-            ))}
-          </div>
+          <GroupedResults results={results} terms={terms} locs={locs} chapters={chapters} />
         </>
       )}
     </div>
@@ -302,7 +300,92 @@ function AiPanel({ support, ai, progress, onEnable }) {
   );
 }
 
-function AskedView({ asked, aiReady }) {
+// A passage can run over several verses. Its stored verse is the one it
+// starts in; this walks the verse numbers inside the passage ("4-7. ...") up
+// to the matched word, so the reference names the verse the match is in.
+function verseAtHit(text, terms, start) {
+  const base = parseInt(start, 10);
+  if (!Number.isFinite(base) || !terms.length) return start;
+  const lower = text.toLowerCase();
+  let hit = -1;
+  for (const t of terms) {
+    const at = lower.indexOf(t.toLowerCase());
+    if (at !== -1 && (hit === -1 || at < hit)) hit = at;
+  }
+  if (hit === -1) return start;
+  const footnotes = text.search(/Footnotes:|\s-{3,}\s|─{3,}/);
+  if (footnotes !== -1 && hit > footnotes) return start;
+  let label = start;
+  let from = base;
+  let to = base;
+  const marker = /(?:^|\s)(\d{1,3})[a-z]?(?:-(\d{1,3})[a-z]?)?\.(?=\s)/g;
+  for (let m = marker.exec(text); m && m.index < hit; m = marker.exec(text)) {
+    const a = Number(m[1]);
+    const b = m[2] ? Number(m[2]) : a;
+    // verse numbers climb; anything else is a number inside a sentence
+    if (b < a || a < from || a > to + 12) continue;
+    from = a;
+    to = b;
+    label = a === b ? String(a) : `${a}-${b}`;
+  }
+  return label;
+}
+
+// Keyword matches gathered under their chapter, each one a link that opens
+// the chapter at the verse with the search word marked.
+function GroupedResults({ results, terms, locs, chapters }) {
+  const titles = new Map(chapters.map((c) => [c.n, c.title]));
+  const groups = [];
+  const byChapter = new Map();
+  for (const r of results) {
+    const loc = locs?.[r.id] || null;
+    const key = loc ? loc[0] : 0;
+    if (!byChapter.has(key)) {
+      byChapter.set(key, { chapter: key, hits: [] });
+      groups.push(byChapter.get(key));
+    }
+    byChapter.get(key).hits.push({ r, verse: loc ? verseAtHit(plain(r.text), terms, loc[1]) : "" });
+  }
+  const find = terms[0] ? `&find=${encodeURIComponent(terms[0])}` : "";
+  return (
+    <div className="natya-groups">
+      {groups.map((g) => (
+        <section key={g.chapter} className="natya-group">
+          <header className="natya-group-head">
+            {g.chapter ? (
+              <>
+                <span className="natya-group-n">{g.chapter}</span>
+                <h2>{titles.get(g.chapter) || `Chapter ${g.chapter}`}</h2>
+                <Link to={`/natyashastra/${g.chapter}`}>Open chapter →</Link>
+              </>
+            ) : (
+              <h2>Translator's introduction and contents</h2>
+            )}
+          </header>
+          {g.hits.map(({ r, verse }) => {
+            const body = (
+              <>
+                <span className="natya-ref">
+                  {g.chapter ? `${g.chapter}.${verse.replace("-", "–").replace(/\.\d+$/, "")}` : `p. ${r.page}`}
+                </span>
+                <p className="natya-excerpt">{highlight(excerptAround(plain(r.text), terms), terms)}</p>
+              </>
+            );
+            return g.chapter ? (
+              <Link key={r.id} className="natya-hit" to={`/natyashastra/${g.chapter}?verse=${encodeURIComponent(verse)}${find}`}>
+                {body}
+              </Link>
+            ) : (
+              <div key={r.id} className="natya-hit">{body}</div>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function AskedView({ asked, aiReady, locs }) {
   const { sources, answer: text, state } = asked;
   return (
     <div className="natya-asked">
@@ -327,7 +410,13 @@ function AskedView({ asked, aiReady }) {
                 <span className="natya-src-num">{i + 1}</span>
                 {plain(r.chapter) || "Front matter"}
               </span>
-              <span className="natya-page-num">p. {r.page}</span>
+              {locs?.[r.id] ? (
+                <Link className="natya-open" to={`/natyashastra/${locs[r.id][0]}?verse=${encodeURIComponent(locs[r.id][1])}`}>
+                  {locs[r.id][0]}.{locs[r.id][1].replace("-", "–").replace(/\.\d+$/, "")} · Open →
+                </Link>
+              ) : (
+                <span className="natya-page-num">p. {r.page}</span>
+              )}
             </div>
             <p className="natya-excerpt">{plain(r.text)}</p>
           </article>

@@ -22,7 +22,10 @@ export const MUDRAS = images.map((entry) => {
     natyashastra: null,
     ...info,
     slug: entry.slug,
-    images: entry.images.map(withBase),
+    // Cut-outs with the green screen removed (public/mudras-cut), which is what
+    // every page shows. The original photos stay in public/mudras.
+    images: entry.images.map((src) => withBase(src.replace("/mudras/", "/mudras-cut/").replace(/\.jpg$/, ".webp"))),
+    photos: entry.images.map(withBase),
     totalImages: entry.totalImages,
   };
 });

@@ -1,29 +1,21 @@
-.recognize-page {
-  padding-top: 32px;
-  padding-bottom: 60px;
-}
-
 .recognize-layout > * {
   min-width: 0;
 }
-
 .recognize-layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 28px;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
   align-items: start;
 }
-
 .recognize-video-wrap {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: #1c1414;
-  border-radius: var(--card-radius);
+  background: #0b0906;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  border: 1px solid #f0e2c8;
+  border: 1px solid var(--line);
+  box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 0.2s ease;
 }
-
 .recognize-video,
 .recognize-canvas {
   position: absolute;
@@ -33,40 +25,44 @@
   object-fit: cover;
   transform: scaleX(-1); /* mirror, feels natural */
 }
-
 .recognize-video {
   opacity: 0; /* we draw frames onto the canvas instead */
 }
-
 .recognize-overlay {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(28, 20, 20, 0.55);
+  padding: 20px;
+  text-align: center;
+  background: rgba(11, 9, 6, 0.7);
   color: var(--cream);
-  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
-
+.recognize-results,
+.recognize-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
 .recognize-results {
-  background: white;
-  border-radius: var(--card-radius);
-  box-shadow: var(--shadow);
-  border: 1px solid #f0e2c8;
-  padding: 22px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   min-height: 200px;
 }
-
-.recognize-hand-count {
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  font-weight: 600;
+.recognize-card {
+  padding: 30px;
 }
-
+.recognize-hand-count {
+  color: var(--text-dim);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
 .recognize-ranked {
   list-style: none;
   margin: 0;
@@ -75,56 +71,34 @@
   flex-direction: column;
   gap: 8px;
 }
-
 .recognize-ranked li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--cream);
-  font-size: 0.92rem;
-  color: var(--ink);
+  padding: 11px 14px;
+  background: var(--panel);
+  font-size: 16px;
+  color: var(--text);
 }
-
 .recognize-ranked li.top {
-  background: var(--maroon);
-  color: var(--cream);
-  font-weight: 700;
-  font-size: 1.05rem;
+  background: var(--amber);
+  color: var(--ink-dark);
+  font-weight: 600;
+  font-size: 18px;
 }
-
 .recognize-rank-pct {
   font-variant-numeric: tabular-nums;
   opacity: 0.85;
 }
-
 .recognize-hint {
-  color: var(--ink-soft);
-  font-size: 0.9rem;
+  color: var(--text-dim);
+  font-size: 15px;
 }
-
 .recognize-view-link {
-  text-align: center;
-  justify-content: center;
+  width: 100%;
 }
-
 .recognize-error {
-  color: #a4471c;
-}
-
-.recognize-card {
-  background: white;
-  border-radius: var(--card-radius);
-  box-shadow: var(--shadow);
-  border: 1px solid #f0e2c8;
-  padding: 28px;
-}
-
-@media (max-width: 800px) {
-  .recognize-layout {
-    grid-template-columns: 1fr;
-  }
+  color: var(--bad);
 }
 
 /* ---------- practice mode ---------- */
@@ -132,37 +106,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 8px 26px;
+  margin-bottom: 26px;
 }
-
 .practice-sets {
   display: inline-flex;
-  gap: 4px;
+  gap: 0;
   margin-left: auto;
-  background: white;
-  border: 1px solid #e8d6ae;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 3px;
+  overflow: hidden;
 }
 .practice-set {
   background: transparent;
-  color: var(--ink-soft);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 0.82rem;
+  color: var(--text);
+  padding: 9px 16px;
+  font-size: 11.5px;
   font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.practice-set:hover {
+  color: var(--amber);
 }
 .practice-set.active {
-  background: var(--gold);
-  color: var(--maroon-dark);
+  background: var(--amber);
+  color: var(--ink-dark);
 }
-
 .recognize-video-wrap.success {
-  box-shadow: 0 0 0 4px var(--gold), 0 0 40px rgba(201, 162, 74, 0.6);
-  transition: box-shadow 0.2s ease;
+  box-shadow: 0 0 0 3px var(--amber), 0 0 50px rgba(240, 176, 74, 0.6);
 }
-
 .practice-hud {
   position: absolute;
   top: 16px;
@@ -170,16 +144,17 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 18px 8px 8px;
-  background: rgba(58, 12, 20, 0.72);
+  padding: 8px 20px 8px 8px;
+  background: rgba(14, 10, 5, 0.76);
   backdrop-filter: blur(4px);
   border-radius: 999px;
   color: var(--cream);
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3vw, 2rem);
-  font-weight: 600;
+  font-size: clamp(18px, 2.6vw, 26px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-
 .hold-ring {
   width: 56px;
   height: 56px;
@@ -190,83 +165,84 @@
   stroke-width: 6;
 }
 .hold-ring-track {
-  stroke: rgba(250, 243, 228, 0.2);
+  stroke: rgba(255, 240, 202, 0.2);
 }
 .hold-ring-fill {
-  stroke: var(--gold);
+  stroke: var(--amber);
   stroke-linecap: round;
   transition: stroke-dashoffset 0.08s linear;
 }
 .hold-ring.done .hold-ring-fill {
-  stroke: var(--gold-light);
-  filter: drop-shadow(0 0 6px var(--gold));
+  stroke: var(--cream);
+  filter: drop-shadow(0 0 6px var(--amber));
 }
-
 .practice-target {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 .practice-target h2 {
-  color: var(--maroon);
-  font-size: 1.9rem;
+  font-size: 23px;
   margin: 4px 0 0;
+  overflow-wrap: anywhere;
 }
 .practice-count {
   margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #e2b565;
 }
 .practice-target-img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 12px;
+  padding: 18px;
+  object-fit: contain;
+  background: radial-gradient(closest-side, rgba(255, 150, 50, 0.3), transparent 78%),
+    #34373a url(/theme/slab.jpg) 0 0 / 450px 450px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 0 50px rgba(0, 0, 0, 0.55);
 }
 .practice-meaning {
-  margin: -4px 0 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--ink-soft);
+  margin: -2px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
 }
 .practice-feedback {
   margin: 0;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--cream);
-  color: var(--maroon);
-  font-weight: 500;
-  font-size: 0.92rem;
+  padding: 10px 14px;
+  border-left: 2px solid var(--amber);
+  background: var(--panel);
+  color: var(--cream);
+  font-size: 16px;
 }
 .practice-hint {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
 }
 .practice-actions {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
-.practice-actions .btn {
-  padding: 8px 16px;
-  font-size: 0.85rem;
+.recognize-page .practice-actions .btn {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 11.5px;
 }
-
 .practice-summary h2 {
-  color: var(--maroon);
-  font-size: 2.4rem;
+  font-size: 40px;
   margin: 0;
+  color: var(--amber);
 }
 .practice-summary-list {
   list-style: none;
   padding: 0;
-  margin: 6px 0 14px;
+  margin: 8px 0 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -274,20 +250,26 @@
 .practice-summary-list li {
   display: flex;
   justify-content: space-between;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--cream);
-  font-size: 0.9rem;
+  padding: 9px 14px;
+  background: var(--panel);
+  font-size: 16px;
 }
 .practice-summary-list li.done span {
-  color: var(--green);
-  font-weight: 700;
+  color: var(--good);
+  font-weight: 600;
 }
 .practice-summary-list li.missed span {
-  color: var(--ink-soft);
+  color: var(--text-dim);
 }
-
 @media (max-width: 800px) {
-  .practice-sets { margin-left: 0; }
-  .practice-hud { top: 10px; left: 10px; }
+  .recognize-layout {
+    grid-template-columns: 1fr;
+  }
+  .practice-sets {
+    margin-left: 0;
+  }
+  .practice-hud {
+    top: 10px;
+    left: 10px;
+  }
 }

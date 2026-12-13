@@ -1,16 +1,25 @@
+/* Natya Archive: lamplight, stone and jasmine.
+   Dark olive-black at the top of every page settling into deep umber,
+   cool carved granite for anything you can pick up, amber for light. */
 :root {
-  --maroon: #5c1420;
-  --maroon-dark: #3a0c14;
-  --gold: #c9a24a;
-  --gold-light: #ecd7a4;
-  --cream: #faf3e4;
-  --ink: #241514;
-  --ink-soft: #5c4a46;
-  --green: #2f6b4f;
-  --card-radius: 16px;
-  --shadow: 0 8px 24px rgba(58, 12, 20, 0.14);
-  --font-display: "Cormorant Garamond", "Georgia", serif;
-  --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --ground: #1e140b;
+  --ground-deep: #0e1201;
+  --cream: #fff0ca;
+  --text: #e6dab4;
+  --text-dim: #c9bc96;
+  --amber: #f0b04a;
+  --gold: #c9923e;
+  --line: rgba(255, 240, 202, 0.18);
+  --panel: rgba(255, 240, 202, 0.055);
+  --panel-strong: rgba(255, 240, 202, 0.1);
+  --good: #9fd6a8;
+  --bad: #f2987a;
+  --ink-dark: #1a1108;
+  --shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.9);
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Newsreader", "Georgia", serif;
+  --font-shlokam: "Instrument Serif", "Georgia", serif;
+  --nav-space: 170px;
   font-family: var(--font-body);
 }
 
@@ -18,34 +27,43 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
 }
 
 body {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--ground-deep);
+  color: var(--text);
   min-height: 100vh;
-  font-weight: 300;
-  letter-spacing: 0.01em;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 a {
   color: inherit;
   text-decoration: none;
 }
+a:hover {
+  color: var(--amber);
+}
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.015em;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  line-height: 1.1;
+  color: var(--cream);
   margin: 0 0 0.3em;
 }
 
@@ -60,146 +78,331 @@ img {
   display: block;
 }
 
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ---------- page frame ---------- */
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  overflow: clip;
+  background: linear-gradient(var(--ground-deep) 0, var(--ground-deep) 220px, var(--ground) 900px);
+}
+.app.has-garland {
+  --nav-space: 290px;
+}
+/* the lamp: a warm pool of light under the header of every page */
+.app::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 760px;
+  background: radial-gradient(ellipse 46% 44% at 50% 30%, rgba(255, 160, 64, 0.17), rgba(255, 160, 64, 0.06) 55%, rgba(255, 160, 64, 0) 100%);
+  pointer-events: none;
+}
+.app.is-home::before {
+  display: none;
+}
+.app-main {
+  position: relative;
+}
+
 .container {
+  position: relative;
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: var(--nav-space) 24px 110px;
 }
 
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  background: var(--maroon);
-  color: var(--cream);
-  font-size: 0.92rem;
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.03em;
-  overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-  box-shadow: var(--shadow);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e2b565;
 }
-.btn::before {
-  content: "";
+
+.section-title {
+  font-size: clamp(34px, 4.6vw, 56px);
+  color: var(--cream);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.section-sub {
+  color: var(--text);
+  margin: 0 auto 44px;
+  max-width: 640px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ---------- stone ---------- */
+.wallbg {
+  background: #24221e url(/theme/wall.jpg) 0 0 / 900px 600px;
+}
+/* a granite tablet: the dark one carries pale lettering, .lt carries black */
+.slab {
+  position: relative;
+  background: #34373a url(/theme/slab.jpg) 0 0 / 450px 450px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 3px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.65), inset 0 0 110px rgba(0, 0, 0, 0.5), 0 40px 70px -24px rgba(0, 0, 0, 0.9);
+}
+.slab.lt {
+  background: linear-gradient(#63645f, #63645f), #34373a url(/theme/slab.jpg) 0 0 / 450px 450px;
+  background-blend-mode: screen, normal;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.45), inset 0 0 60px rgba(0, 0, 0, 0.28), 0 30px 50px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* A hand in a pool of lamplight with its name on a strip of palm leaf, like
+   a manuscript label. Used by the archive, the mudra page and flashcards. */
+.niche {
+  position: relative;
+  display: block;
+  text-align: center;
+}
+.niche-pic {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.niche-glow {
   position: absolute;
-  top: 0;
-  left: -75%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent,
-    rgba(255, 255, 255, 0.55),
-    transparent
-  );
-  transform: skewX(-20deg);
-  transition: left 0.65s cubic-bezier(0.2, 0.6, 0.3, 1);
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 160, 60, 0.38), rgba(255, 140, 50, 0.13) 58%, rgba(255, 140, 50, 0) 100%);
+  animation: glow 3.6s ease-in-out infinite;
   pointer-events: none;
 }
-.btn:hover::before {
-  left: 130%;
+.niche-hand {
+  position: relative;
+  width: 62%;
+  height: 74%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.6));
+}
+.leaf-label {
+  position: relative;
+  display: block;
+  margin: 10px 4px 0;
+  padding: 13px 34px;
+  border-radius: 22px / 50%;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  line-height: 1.1;
+  color: #2a1a08;
+  background: #d8be86;
+  background-image: repeating-linear-gradient(180deg, rgba(120, 85, 30, 0.1) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #e2ca95, #cbae73);
+  box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(120, 85, 30, 0.3);
+}
+/* the two holes the binding string passes through */
+.leaf-label::before,
+.leaf-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #6b4e22;
+}
+.leaf-label::before {
+  left: 14px;
+}
+.leaf-label::after {
+  right: 14px;
+}
+
+/* ---------- controls ---------- */
+/* Links that go somewhere: no box, just lettering on a thin gold rule. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 0 7px;
+  background: none;
+  color: var(--cream);
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 .btn:hover {
-  background: var(--maroon-dark);
-  transform: translateY(-1px);
+  color: var(--amber);
+  border-bottom-color: var(--amber);
 }
 .btn.secondary {
-  background: transparent;
-  color: var(--maroon);
-  border: 1.5px solid var(--maroon);
-  box-shadow: none;
+  border-bottom-color: rgba(255, 240, 202, 0.28);
+  color: var(--text);
 }
 .btn.secondary:hover {
-  background: var(--maroon);
-  color: var(--cream);
-}
-.hero .btn.secondary {
-  color: var(--gold-light);
-  border-color: var(--gold-light);
-}
-.hero .btn.secondary:hover {
-  background: var(--gold-light);
-  color: var(--maroon-dark);
-}
-.btn.gold {
-  background: var(--gold);
-  color: var(--maroon-dark);
-}
-.btn.gold:hover {
-  background: var(--gold-light);
+  border-bottom-color: var(--amber);
+  color: var(--amber);
 }
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
-  transform: none;
+}
+
+/* Controls you press while studying (previous, next, start, skip...) are
+   filled pills, always with dark lettering on a lighter fill. */
+.flash-page .btn,
+.quiz-page .btn,
+.recognize-page .btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #efe3be;
+  color: var(--ink-dark);
+  font-weight: 600;
+}
+.flash-page .btn:hover,
+.quiz-page .btn:hover,
+.recognize-page .btn:hover {
+  background: #fff6da;
+  color: var(--ink-dark);
+}
+.flash-page .btn.secondary,
+.quiz-page .btn.secondary,
+.recognize-page .btn.secondary {
+  background: #b9ac86;
+}
+.flash-page .btn.secondary:hover,
+.quiz-page .btn.secondary:hover,
+.recognize-page .btn.secondary:hover {
+  background: #efe3be;
+}
+.flash-page .btn.gold,
+.quiz-page .btn.gold,
+.recognize-page .btn.gold {
+  background: var(--amber);
+}
+.flash-page .btn.gold:hover,
+.quiz-page .btn.gold:hover,
+.recognize-page .btn.gold:hover {
+  background: #ffc766;
+}
+.flash-page .btn.small,
+.quiz-page .btn.small,
+.recognize-page .btn.small {
+  min-height: 36px;
+  padding: 0 18px;
+  font-size: 11.5px;
 }
 
 .archive-filters {
   display: flex;
-  gap: 8px;
+  gap: 8px 26px;
   flex-wrap: wrap;
 }
 
+/* filters read as underlined tabs, like the single / double switch in the archive */
 .filter-chip {
-  background: white;
-  border: 1.5px solid #e0cfa8;
-  color: var(--ink-soft);
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-size: 0.85rem;
+  background: none;
+  color: var(--text);
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+  font-size: 12.5px;
   font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 .filter-chip:hover {
-  border-color: var(--maroon);
+  color: var(--amber);
 }
 .filter-chip.active {
-  background: var(--maroon);
-  border-color: var(--maroon);
-  color: var(--cream);
+  color: var(--amber);
+  border-bottom-color: var(--amber);
 }
 
 .pill {
   display: inline-block;
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-}
-.pill.single {
-  background: #e4ecdf;
-  color: var(--green);
-}
-.pill.double {
-  background: #f4e1d6;
-  color: #a4471c;
+  color: #e2b565;
 }
 
-.app-main {
-  flex: 1;
+input[type="text"],
+input[type="search"],
+input:not([type]) {
+  font-family: inherit;
+  color: var(--cream);
+}
+::placeholder {
+  color: #a99d7c;
 }
 
-.section-title {
-  font-size: 1.8rem;
-  color: var(--maroon);
-  margin-bottom: 6px;
+/* ---------- motion ---------- */
+@keyframes glow {
+  0%, 100% { opacity: 0.78; }
+  40% { opacity: 1; }
+  70% { opacity: 0.86; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-10px) rotate(1.2deg); }
+}
+/* Blocks marked .reveal fade in slowly the first time they scroll into view
+   (src/reveal.js adds "rv" to arm a block and "in" when it arrives). */
+.reveal.rv:not(.in) {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: none !important; /* hiding is instant; only the arrival is slow */
+}
+.reveal.rv.in {
+  transition: opacity 1.6s ease var(--reveal-delay, 0s),
+    transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s);
+}
+/* layers that should only fade, not move */
+.reveal.rv.fade-only:not(.in) {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.section-sub {
-  color: var(--ink-soft);
-  margin-bottom: 28px;
-  max-width: 640px;
-  line-height: 1.5;
+@media (max-width: 700px) {
+  :root {
+    --nav-space: 190px;
+  }
+  .app.has-garland {
+    --nav-space: 270px;
+  }
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-bottom: 80px;
+  }
 }
 
-/* scrollbar aesthetics (webkit) */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #5a4a2c; border-radius: 8px; }
+::-webkit-scrollbar-track { background: var(--ground-deep); }
