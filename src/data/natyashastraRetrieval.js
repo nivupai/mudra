@@ -2,7 +2,7 @@
 // good for Sanskrit terms) fused with meaning-based search (precomputed
 // bge-small embeddings, good for paraphrased questions). Everything runs in
 // the browser; the query embedder (~34 MB) is fetched once and cached.
-import { loadIndex } from "./natyashastraSearch";
+import { loadChunks, loadIndex } from "./natyashastraSearch";
 
 const BASE = import.meta.env.BASE_URL;
 // Must match scripts/build_natyashastra_embeddings.mjs.
@@ -81,10 +81,6 @@ export async function retrieve(query, k = 5) {
     .filter((d) => d && d.text);
 }
 
-let docsPromise = null;
 function allDocs() {
-  if (!docsPromise) {
-    docsPromise = fetch(`${BASE}data/natyashastra_chunks.json`).then((r) => r.json());
-  }
-  return docsPromise;
+  return loadChunks();
 }

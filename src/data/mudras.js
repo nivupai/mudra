@@ -1,5 +1,6 @@
 import images from "./mudra-images.json";
 import { MUDRA_INFO } from "./mudraInfo";
+import { plain } from "./plainText";
 
 // Image paths in mudra-images.json are root-relative (e.g. "/mudras/foo/0.jpg").
 // Prefix with Vite's base URL so they resolve correctly when the site is
@@ -10,19 +11,28 @@ function withBase(path) {
 
 export const MUDRAS = images.map((entry) => {
   const info = MUDRA_INFO[entry.slug] || {
-    name: entry.displayName,
+    name: plain(entry.displayName),
     category: "single",
     description: "Description coming soon.",
   };
   return {
+    aka: [],
+    uses: [],
+    related: [],
+    natyashastra: null,
+    ...info,
     slug: entry.slug,
-    name: info.name,
-    category: info.category, // "single" | "double"
-    description: info.description,
     images: entry.images.map(withBase),
     totalImages: entry.totalImages,
   };
 });
+
+// Case- and accent-insensitive match on the name and its other spellings.
+export function matchesMudra(mudra, query) {
+  const q = plain(query).trim().toLowerCase();
+  if (!q) return true;
+  return [mudra.name, ...mudra.aka].some((n) => plain(n).toLowerCase().includes(q));
+}
 
 // Traditional Abhinaya Darpana order of the 28 Asamyukta Hastas. Katakamukha
 // has three recorded variants in this dataset, kept together in its slot;
@@ -59,9 +69,8 @@ const SINGLE_HAND_ORDER = [
   "trishulam",
 ];
 
-// Traditional Abhinaya Darpana order of the 24 Samyukta Hastas. Dola and
-// Utsanga have no corresponding folder in this dataset and are omitted;
-// Samputa isn't part of the traditional 24 and is appended at the end.
+// Traditional Abhinaya Darpana order of the Samyukta Hastas. Dola, Utsanga
+// and Avahittha have no corresponding folder in this dataset and are omitted.
 const DOUBLE_HAND_ORDER = [
   "anjali",
   "kapotham",
@@ -74,6 +83,7 @@ const DOUBLE_HAND_ORDER = [
   "sakata",
   "shanka",
   "chakra",
+  "samputa",
   "pasha",
   "kilaka",
   "matsya",

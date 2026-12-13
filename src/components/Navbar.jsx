@@ -13,8 +13,8 @@ const LINKS = [
       { to: "/quiz", label: "Quiz" },
     ],
   },
-  { to: "/recognize", label: "Recognize" },
-  { to: "/natyashastra", label: "Nāṭyaśāstra" },
+  { to: "/recognize", label: "Practice" },
+  { to: "/natyashastra", label: "Natyashastra" },
 ];
 
 function StudyDropdown({ item }) {

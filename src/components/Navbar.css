@@ -112,4 +112,12 @@
   .brand { font-size: 1.05rem; flex-shrink: 0; }
   .nav-link { padding: 7px 10px; font-size: 0.82rem; }
   .navbar-inner { justify-content: flex-start; }
+  /* Let the links scroll sideways instead of running off the screen. */
+  .nav-links {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; }
 }

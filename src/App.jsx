@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Home from "./pages/Home.jsx";
+import Learn from "./pages/Learn.jsx";
 import Archive from "./pages/Archive.jsx";
 import MudraDetail from "./pages/MudraDetail.jsx";
 import Flashcards from "./pages/Flashcards.jsx";
@@ -15,6 +16,7 @@ export default function App() {
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/learn" element={<Learn />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="/archive/:slug" element={<MudraDetail />} />
           <Route path="/flashcards" element={<Flashcards />} />

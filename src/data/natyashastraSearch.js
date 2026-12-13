@@ -1,4 +1,5 @@
 import MiniSearch from "minisearch";
+import { plain } from "./plainText";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -9,12 +10,21 @@ const TOKENIZE = (text) =>
   text.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 
 let indexPromise = null;
+let chunksPromise = null;
 let chunksById = null;
+
+/** All passages, fetched once and shared by search and the mudra pages. */
+export function loadChunks() {
+  if (!chunksPromise) {
+    chunksPromise = fetch(`${BASE}data/natyashastra_chunks.json`).then((res) => res.json());
+    chunksPromise.catch(() => (chunksPromise = null));
+  }
+  return chunksPromise;
+}
 
 export function loadIndex() {
   if (!indexPromise) {
-    indexPromise = fetch(`${BASE}data/natyashastra_chunks.json`)
-      .then((res) => res.json())
+    indexPromise = loadChunks()
       .then((chunks) => {
         chunksById = new Map();
         const docs = chunks.map((c, id) => {
@@ -25,6 +35,8 @@ export function loadIndex() {
           fields: ["text", "chapter"],
           storeFields: ["page", "chapter", "text"],
           tokenize: TOKENIZE,
+          // Match without accents, so "Natyasastra" finds "Nāṭyaśāstra".
+          processTerm: (term) => plain(term).toLowerCase(),
           searchOptions: {
             boost: { chapter: 2 },
             fuzzy: 0.2,
