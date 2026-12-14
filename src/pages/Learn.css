@@ -5,25 +5,14 @@
   margin: 0 auto;
   padding: calc(var(--nav-space) + 30px) 32px 130px;
 }
-.learn-head {
-  max-width: 720px;
-  margin: 0 auto 64px;
-  text-align: center;
-}
-.learn-head h1 {
-  margin: 0 0 22px;
-  font-size: clamp(32px, 4.4vw, 58px);
-}
-.learn-head em {
-  font-style: normal;
-  color: var(--amber);
-}
-.learn-head p {
-  margin: 0 auto;
-  max-width: 520px;
-  font-size: 18px;
-  line-height: 1.7;
-  color: var(--text);
+/* the page has no visible heading; this one is only for screen readers */
+.learn-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .learn-grid {
   display: flex;
@@ -86,9 +75,6 @@
 @media (max-width: 700px) {
   .learn-page {
     padding: calc(var(--nav-space) + 10px) 18px 90px;
-  }
-  .learn-head {
-    margin-bottom: 44px;
   }
   .learn-card {
     flex-basis: 100%;

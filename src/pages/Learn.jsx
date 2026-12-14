@@ -33,15 +33,7 @@ const FEATURES = [
 export default function Learn() {
   return (
     <div className="learn-page">
-      <header className="learn-head reveal">
-        <h1>
-          Where would you like <em>to begin?</em>
-        </h1>
-        <p>
-          New to the hastas? Start in the archive, then drill with flashcards and
-          practice with your camera.
-        </p>
-      </header>
+      <h1 className="learn-title">Where to begin</h1>
       <div className="learn-grid">
         {FEATURES.map((f, i) => (
           <Link key={f.to} to={f.to} className="learn-card slab reveal" style={{ "--reveal-delay": `${i * 0.12}s` }}>
